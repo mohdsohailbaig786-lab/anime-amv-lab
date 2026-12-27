@@ -7,6 +7,14 @@
 
 
 
+
+
+
+
+
+
+
+
 Only URLs and status are committed. Archive source listings do not establish redistribution rights. A PASS below proves curl and ffprobe worked on Actions, not editorial identity or permission. No full render is enabled.
 
 
@@ -16,7 +24,23 @@ Only URLs and status are committed. Archive source listings do not establish red
 
 
 
+
+
+
+
+
+
+
+
 ## Verified on Actions — run 52131051516
+
+
+
+
+
+
+
+
 
 
 
@@ -38,7 +62,23 @@ Only URLs and status are committed. Archive source listings do not establish red
 
 
 
+
+
+
+
+
+
+
+
 ## Verified on Actions — Archive batch 52132798118
+
+
+
+
+
+
+
+
 
 
 
@@ -56,55 +96,18 @@ Only URLs and status are committed. Archive source listings do not establish red
 | ulquiorra | https://archive.org/download/ichigo-vs-ulquiorra/Ichigo%20vs%20ulquiorra.mp4 | 1280×720 video and audio |
 | evanescence | https://archive.org/download/bring-me-to-life-evanescence/Bring%20Me%20To%20Life%20-%20Evanescence.mp3 | Audio stream |
 | linkin | https://archive.org/download/in-the-end-linkin-park/In%20the%20End%20-%20Linkin%20Park.mp3 | Audio stream |
-| monster | https://archive.org/download/skillet-monster-lyrics/Skillet%20-%20Monster%20(Lyrics).mp3 | Audio stream |
 
+## Hunter B verified trailer substitutes
 
+B-TR-04 (Elbaph) already appears above and is not counted twice. CATALOG.md remains the editorial queue; these trailers fill open substitute slots, not the exact episode moments.
 
+- B-TR-01 — One Piece We Re Just Getting Started Trailer 1080p (online Video Cutter.com) (1920×1080, Hook): https://archive.org/download/one-piece-we-re-just-getting-started-trailer-1080p-online-video-cutter.com/One%20Piece%20_%20We%20re%20Just%20Getting%20Started%20Trailer_1080p%20(online-video-cutter.com).mp4
+- B-TR-02 — ONE PIECE ESTAMPIDA Tráiler Español DOBLADO (2019) (1280×720, Action AMV): https://archive.org/download/trailer.mp4/ONE%20PIECE%20ESTAMPIDA%20Tr%C3%A1iler%20Espa%C3%B1ol%20DOBLADO%20(2019).mp4
+- B-TR-03 — One Piece: Episode 1000 - Official Teaser Trailer (1920×1080, 2.5D finale): https://archive.org/download/youtube-kKLlm_leopY/kKLlm_leopY.mkv
+- B-TR-05 — Bleach: Thousand-Year Blood War - Official Trailer 2 (2022) Johnny Yong Bosch, Michelle Ruff (1920×1080, Aura / velocity): https://archive.org/download/youtube-Pi_sIP-wjC0/Pi_sIP-wjC0.mkv
+- B-TR-06 — Yt 1s.com Official JUMP FESTA Trailer Bleach Thousand Year Blood War VIZ (1920×1080, Manga / typography): https://archive.org/download/yt-1s.com-official-jump-festa-trailer-bleach-thousand-year-blood-war-viz/yt1s.com%20-%20Official%20JUMP%20FESTA%20Trailer%20%20Bleach%20ThousandYear%20Blood%20War%20%20VIZ.ia.mp4
+- B-TR-07 — BLEACH: Thousand-Year Blood War Final Part The Calamity - Official Final Trailer (English Subtitles) (1920×1080, 2.5D finale): https://archive.org/download/youtube-Hb57fdPj7LU/Hb57fdPj7LU.webm
+- B-TR-08 — Cyberpunk Edgerunners Official Trailer Netflix Anime (1920×1080, Cyberpunk / mecha): https://archive.org/download/cyberpunk-edgerunners-official-trailer-netflix-anime/Cyberpunk%20Edgerunners%20%20Official%20Trailer%20%20Netflix%20Anime%20.ia.mp4
+- B-TR-09 — Cyberpunk: Edgerunners 2 - Official Teaser Trailer #3 (2026) (1920×1080, Cyberpunk / mecha): https://archive.org/download/youtube-r9vcNBthiM0/r9vcNBthiM0.webm
 
-
-
-
-
-## Other sources
-
-
-
-
-
-
-
-
-- Kaikai Kitan — metadata-listed MP3, not yet tested: https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3
-- Dailymotion batch 52132947415: no clips promoted. The tested Gear 5 upload returned requested format unavailable. Frieren vs Qual was tested as a substitute, not as Frieren vs Frieren.
-
-
-
-
-
-
-
-
-## Follow-up verification
-
-
-
-
-
-
-
-
-Archive run 52133414222 verified these audio streams:
-- kaikai: https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3
-- gurenge: https://archive.org/download/demon-slayer-op-gurenge-by-li-sa-hd/Demon%20Slayer%20OP%20Gurenge%20by%20LiSA%20HD.mp3
-- chala: https://archive.org/download/dbz-cha-la-head-cha-la-flac/01.%20CHA-LA%20HEAD-CHA-LA.flac
-
-## HD trailer and meme follow-up
-
-- One Piece Elbaph trailer (1080p substitute): https://archive.org/download/elbaph-arc-official-trailer-april-5-2026-one-piece-1080p-online-video-cutter.com/Elbaph%20Arc%20Official%20Trailer%20_%20April%205%2C%202026%20_%20ONE%20PIECE_1080p%20(online-video-cutter.com).mp4
-- Frieren Season 2 trailer (1080p substitute, not the clone fight): https://archive.org/download/frieren-beyond-journey-s-end-season-2-official-trailer/Frieren_%20Beyond%20Journey_s%20End%20Season%202%20_%20OFFICIAL%20TRAILER.mp4
-- Trailer run 52144522239: both passed; JJK Culling Game download did not complete and is excluded.
-- Omae copypasta (1080p, still image with narration; not the original anime scene): https://archive.org/download/youtube-Tsq2TWAnnGY/Tsq2TWAnnGY.webm
-- NieR reaction meme (730×720, narrow frame; use padding, reviewed 00:02–00:05): https://archive.org/download/youtube-jTGOrSPCauQ/jTGOrSPCauQ.webm
-- Meme run 52144762638: three technically passed; Kenosha montage excluded from the anime edit.
-
-Current inventory: 15/24 scenes, 16/16 songs, 4/4 HD memes.
+Hunter B merge inventory: 23/24 scenes, 16/16 songs, 4/4 HD memes.
