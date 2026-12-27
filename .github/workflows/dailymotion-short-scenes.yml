@@ -1,0 +1,53 @@
+name: Dailymotion short scene candidates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: gohan-cell
+            video: x1hh2z
+          - id: gohan-cell-alt
+            video: x5mag
+          - id: gear5-alt
+            video: x8myjs6
+          - id: gear5-lead
+            video: xa5l4a0
+          - id: genos-hd
+            video: x4uw0me
+          - id: genos-1080
+            video: x3d3rg1
+          - id: genos-alt
+            video: x9l0qog
+    steps:
+      - name: Download and verify 720p
+        env:
+          ID: ${{ matrix.id }}
+          VIDEO: ${{ matrix.video }}
+        run: |
+          python3 -m pip install --user yt-dlp
+          url="https://www.dailymotion.com/video/$VIDEO"
+          if ! timeout 60 python3 -m yt_dlp --no-playlist --socket-timeout 15 -F "$url" > formats.txt; then
+            echo "$ID FORMAT LIST FAILED" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat formats.txt
+          if ! grep -Eq '[0-9]{3,4}x(720|768|900|1080|1440|2160)([[:space:]]|$)' formats.txt; then
+            echo "$ID NO 720p+ FORMAT" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          if timeout 150 python3 -m yt_dlp --no-playlist --no-progress --retries 1 --fragment-retries 1 --socket-timeout 15 -f 'bv*[height>=720][height<=1080]+ba/b[height>=720][height<=1080]' -o 'sample.%(ext)s' "https://www.dailymotion.com/video/$VIDEO"; then
+            meta=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 sample.*)
+            awk -F, '$2>=720 {ok=1} END {exit !ok}' <<< "$meta"
+            echo "$ID PASS $meta" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "$ID FAIL download or format unavailable" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
