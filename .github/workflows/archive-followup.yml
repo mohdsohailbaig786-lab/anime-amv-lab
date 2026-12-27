@@ -1,0 +1,47 @@
+name: Archive followup batch
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify streams
+        shell: bash
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          ok=0
+          while read -r id kind url; do
+            file=$(mktemp)
+            if curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 105 --max-filesize 150000000 --silent --show-error "$url" --output "$file"; then
+              probe=$(ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 "$file") || probe=''
+              if [ "$kind" = meme ]; then
+                valid=$(grep -m1 '^video' <<< "$probe" || true)
+              elif [ "$kind" = video ]; then
+                valid=$(awk -F, '$1=="video" && $3>=720 {print "yes"; exit}' <<< "$probe")
+              else
+                valid=$(grep -m1 '^audio' <<< "$probe" || true)
+              fi
+              if [ -n "$valid" ]; then
+                echo "$id PASS $(wc -c < "$file") bytes; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+                ok=$((ok+1))
+              else
+                echo "$id FAIL expected stream absent or below 720p; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "$id FAIL curl did not complete" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$file"
+          done <<'URLS'
+          kaikai audio https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3
+          gurenge audio https://archive.org/download/demon-slayer-op-gurenge-by-li-sa-hd/Demon%20Slayer%20OP%20Gurenge%20by%20LiSA%20HD.mp3
+          chala audio https://archive.org/download/dbz-cha-la-head-cha-la-flac/01.%20CHA-LA%20HEAD-CHA-LA.flac
+          this-fire audio https://archive.org/download/my-song-47-franz-ferdinand-this-fire/My%20Song%2047%20Franz%20Ferdinand%20-%20This%20Fire.mp3
+          omae-candidate meme https://archive.org/download/youtube-Tsq2TWAnnGY/Tsq2TWAnnGY.mp4
+          over9000-compilation meme https://archive.org/download/youtube-PCHxU7witPA/PCHxU7witPA.webm
+          gojo-candidate video https://archive.org/download/videoplayback-55_202501/videoplayback%20(55).mp4
+          URLS
+          echo "Verified: $ok/7" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 7
