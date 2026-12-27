@@ -41,8 +41,26 @@ This Fire is labeled Franz Ferdinand; exact recording/version unverified. Gojo c
 
 - Gear 5 Luffy knocked out by Kaido: https://archive.org/download/yt-5s.com-luffy-gear-5-gets-knocked-out-by-kaido-4-k-50fps-one-piece-episode-1074-1080p-48/yt5s.com-Luffy%20Gear%205%20gets%20Knocked%20Out%20by%20Kaido%20%5B4K%2050fps%5D%20One%20Piece%20Episode%201074-(1080p48).ia.mp4 — 1920×1080 in run 52133576621 job log. This is an alternate Gear 5 scene, not the requested transformation.
 - Over 9000: https://archive.org/download/youtube-PCHxU7witPA/PCHxU7witPA.webm — downloaded and reviewed; Ocean dub exchange about 00:09–00:13.
-- Nani/Omae parody: https://archive.org/download/Nani_/Nani!-.mp4 — reviewed, Family Feud edit at 00:34–00:40; Actions ingestion not yet verified.
-- Polish Death Note potato-chip scene: https://archive.org/download/ill-take-a-potato-chip-and-eat-it-but-in-polish/Ill%20take%20a%20potato%20chip%20and%20eat%20it%20but%20in%20polish.mp4 — reviewed at 00:00–00:12; Actions ingestion not yet verified.
+- Nani/Omae parody: https://archive.org/download/Nani_/Nani!-.mp4 — reviewed, Family Feud edit at 00:34–00:40; Actions ingestion passed in 52135686309.
+- Polish Death Note potato-chip scene: https://archive.org/download/ill-take-a-potato-chip-and-eat-it-but-in-polish/Ill%20take%20a%20potato%20chip%20and%20eat%20it%20but%20in%20polish.mp4 — reviewed at 00:00–00:12; Actions ingestion passed in 52135686309.
 - Rejected: the separate Archive upload titled OMAE WA MOU SHINDEIRU contained unrelated narration.
 
 Dailymotion run 52133796596: three Gear 5 uploads exposed no 720p+ format. Frieren clone and Nani compilation jobs failed; no files promoted.
+
+## Final checks on scene batch 52133576621
+
+- Levi vs Zeke round 1: https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%201.ia.mp4 — 1920×1080 video and audio; eligible for the Levi vs Beast Titan slot.
+- Levi vs Zeke round 2: https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%202.ia.mp4 — 1920×1080 video and audio; separate alternate, not Erwin's charge.
+- Gohan vs Cell: https://archive.org/download/gohan-vs-cell-full-fight/Gohan%20vs%20cell%20full%20fight.mp4 — curl did not complete; no quality verdict or promotion.
+- Gear 5 Luffy knocked out by Kaido remains a separate 1080p alternate; transformation is unfilled.
+
+## Meme and opening batch 52135686309 — 4/4
+
+- Family Feud Nani/Omae parody: https://archive.org/download/Nani_/Nani!-.mp4 — 1280×720; reviewed segment 00:34–00:40.
+- Polish Death Note potato-chip meme: https://archive.org/download/ill-take-a-potato-chip-and-eat-it-but-in-polish/Ill%20take%20a%20potato%20chip%20and%20eat%20it%20but%20in%20polish.mp4 — 854×480; reviewed segment 00:00–00:12. Counts as a meme, not a 720p scene.
+- We Are!: https://archive.org/download/HK1999-04-07.daniel2015-03-13/WeAre-HiroshiKitadani.mp3 — audio stream passed.
+- THE HERO!!: https://archive.org/download/official-video-jam-project-the-hero-one-punch-man-opening-theme/%5BOfficial%20Video%5D%20JAM%20Project%20-%20THE%20HERO%20!!%20-%20%20_One%20Punch%20Man_%20Opening%20Theme%20%E3%83%AF%E3%83%B3%E3%83%91%E3%83%B3%E3%83%9E%E3%83%B3.mp3 — audio stream passed.
+- Disambiguation: youtube-PCHxU7witPA is the Over 9000 compilation, not Family Feud.
+- This Fire: Archive MP3 lists 241.7 seconds. Exact recording remains unconfirmed and is not counted as the requested version.
+
+Current total: 6 exact scene slots with 720p+ media, two separate scene alternates, 11 audio-probed song candidates (10 excluding the unconfirmed This Fire recording), and 3 content-reviewed and Actions-verified memes. No render started.
