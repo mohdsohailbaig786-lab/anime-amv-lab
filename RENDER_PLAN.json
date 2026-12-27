@@ -417,14 +417,16 @@
           "at": 0,
           "start": 2.24,
           "length": 22.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         },
         {
           "source": "idol",
           "at": 22.5,
           "start": 2.18,
           "length": 22.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -790,14 +792,16 @@
           "at": 0,
           "start": 2.2,
           "length": 75,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         },
         {
           "source": "monster",
           "at": 75,
           "start": 2.18,
           "length": 75,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -1131,14 +1135,16 @@
           "at": 0,
           "start": 2.38,
           "length": 67.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         },
         {
           "source": "gurenge",
           "at": 67.5,
           "start": 2.02,
           "length": 67.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -1470,14 +1476,16 @@
           "at": 0,
           "start": 2.02,
           "length": 67.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         },
         {
           "source": "kaikai",
           "at": 67.5,
           "start": 2.06,
           "length": 67.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -1868,14 +1876,16 @@
           "at": 0,
           "start": 2.34,
           "length": 82.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         },
         {
           "source": "akari",
           "at": 82.5,
           "start": 2.14,
           "length": 82.5,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -2210,14 +2220,16 @@
           "at": 0,
           "start": 2.14,
           "length": 60,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         },
         {
           "source": "the-hero",
           "at": 60,
           "start": 2.28,
           "length": 60,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -2579,7 +2591,8 @@
           "at": 0,
           "start": 2.36,
           "length": 150,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -2880,7 +2893,8 @@
           "at": 0,
           "start": 2.2,
           "length": 120,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -3246,15 +3260,17 @@
           "source": "more-than-words",
           "at": 0,
           "start": 2.26,
-          "length": 75,
-          "onset_candidate": true
+          "length": 86.9333333333334,
+          "onset_candidate": true,
+          "onset_match": true
         },
         {
           "source": "hunter1999",
-          "at": 75,
-          "start": 0,
-          "length": 75,
-          "onset_candidate": true
+          "at": 86.9333333333334,
+          "start": 2.28,
+          "length": 63.066666666666606,
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -3352,7 +3368,8 @@
           "at": 0,
           "start": 2.34,
           "length": 30,
-          "onset_candidate": true
+          "onset_candidate": true,
+          "onset_match": true
         }
       ],
       "timing_status": "frame-exact draft; detected onsets and preview cuts pending editorial review"
@@ -3559,6 +3576,11 @@
         "audit_error": "Command '('curl', '-fsSL', '--proto', '=https', '--proto-redir', '=https', '--retry', '1', '--max-time', '240', '--max-filesize', '800000000', '-o', '/tmp/tmpr6n1g0mt/media', 'https://archive.org/download/violet-evergarden-learning-to-feel/Violet%20Evergarden_%20Learning%20to%20Feel.ia.mp4')' returned non-zero exit status 28."
       }
     },
-    "notes": "Preview windows and machine detections are candidates; not signed-off edits. Daki contact sheet sampled at five-second intervals; 1120–1135 is a manga-panel candidate, not exact fight bounds. Two audit downloads failed."
+    "notes": "Preview windows and machine detections are candidates; not signed-off edits. Daki contact sheet sampled at five-second intervals; 1120–1135 is a manga-panel candidate, not exact fight bounds. Two audit downloads failed.",
+    "beat_map": {
+      "file": "BEAT_MAP.md",
+      "method": "Source-relative low-frequency onset candidates, not a verified beat grid",
+      "cue_entries_matching": 17
+    }
   }
 }
