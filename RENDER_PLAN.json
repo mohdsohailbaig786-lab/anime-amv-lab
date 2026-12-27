@@ -183,7 +183,8 @@
       "effects_intent": [
         "luma title",
         "freeze silhouettes",
-        "impact accents"
+        "impact accents",
+        "filmic grade, fine grain, subtle vignette; cool shadows and warm silhouette highlights; a held opening image"
       ],
       "shots": [],
       "music": [],
@@ -206,7 +207,8 @@
       "effects_intent": [
         "speed ramps",
         "directional blur",
-        "whip cuts"
+        "whip cuts",
+        "filmic grade, fine grain, subtle vignette; teal-orange action contrast; hold anticipation and land the key pose on the kick"
       ],
       "shots": [],
       "music": [],
@@ -229,7 +231,8 @@
       "effects_intent": [
         "face-safe glow",
         "key-pose impact",
-        "matched silhouettes"
+        "matched silhouettes",
+        "filmic grade, fine grain, subtle vignette; aura-hue contrast with protected skin tones; slower charge into fast travel"
       ],
       "shots": [],
       "music": [],
@@ -250,7 +253,8 @@
       "effects_intent": [
         "halftone",
         "ink wipes",
-        "animated typography"
+        "animated typography",
+        "filmic grade, fine grain, subtle vignette; deep monochrome paper blacks and selective warm ink; let type settle before the reveal"
       ],
       "shots": [],
       "music": [],
@@ -269,7 +273,8 @@
       "effects_intent": [
         "parallax",
         "light leaks",
-        "J/L dialogue cuts"
+        "J/L dialogue cuts",
+        "filmic grade, fine grain, subtle vignette; warm pastel highlights and soft cool shadows; breathe through J/L cuts"
       ],
       "shots": [],
       "music": [],
@@ -291,7 +296,8 @@
       "effects_intent": [
         "snap zoom",
         "freeze caption",
-        "comedy silence"
+        "comedy silence",
+        "filmic grade, fine grain, subtle vignette; cohesive warm reaction grade; smooth eyeline matches, dry pause, then punchline Foley"
       ],
       "shots": [],
       "music": [],
@@ -311,7 +317,8 @@
       "effects_intent": [
         "RGB offset",
         "glitch transitions",
-        "HUD overlays"
+        "HUD overlays",
+        "filmic grade, fine grain, subtle vignette; cyan-magenta neon, preserved black levels and short glitch accents only"
       ],
       "shots": [],
       "music": [],
@@ -331,7 +338,8 @@
       "effects_intent": [
         "split frame",
         "shadow masks",
-        "audio dropout"
+        "audio dropout",
+        "filmic grade, fine grain, subtle vignette; desaturated cool shadows and restrained vignette; hold the reveal before the music drop"
       ],
       "shots": [],
       "music": [],
@@ -354,7 +362,8 @@
       "effects_intent": [
         "layered plates",
         "eased drift",
-        "beat-matched callbacks"
+        "beat-matched callbacks",
+        "filmic grade, fine grain, subtle vignette; warm/cool magic contrast and eased depth drift; build to kick-locked match cuts"
       ],
       "shots": [],
       "music": [],
@@ -372,7 +381,8 @@
       "effects_intent": [
         "masked credits",
         "layered drift",
-        "final fade"
+        "final fade",
+        "filmic grade, fine grain, subtle vignette; soft neutral grade with low grain behind type; stable end card and resolved music fade"
       ],
       "shots": [],
       "music": [],
