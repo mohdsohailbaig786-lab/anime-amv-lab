@@ -1,0 +1,38 @@
+name: AMV render preflight and build
+on:
+  workflow_dispatch:
+    inputs:
+      render:
+        description: Render only when the complete edit plan is committed
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate renderer and plan gate
+        run: |
+          python3 -m py_compile scripts/render_amv.py
+          if [ -f RENDER_PLAN.json ]; then
+            python3 scripts/render_amv.py RENDER_PLAN.json --validate-only
+            echo 'Plan structure and source counts passed. No files downloaded in preflight.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Renderer syntax passed. RENDER_PLAN.json is missing; full render is not ready.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build 20-minute 1080p edit
+        if: inputs.render
+        run: |
+          test -f RENDER_PLAN.json || { echo 'Complete RENDER_PLAN.json first'; exit 1; }
+          command -v ffmpeg && command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 scripts/render_amv.py RENDER_PLAN.json
+      - name: Save rendered video
+        if: inputs.render
+        uses: actions/upload-artifact@v4
+        with:
+          name: anime-amv-1080p
+          path: anime-amv.mp4
+          if-no-files-found: error
