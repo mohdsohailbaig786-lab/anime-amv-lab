@@ -1,0 +1,49 @@
+name: Dailymotion format first
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: gear5-b
+            video: x8qgyq3
+          - id: gear5-c
+            video: x8neqoq
+          - id: gear5-d
+            video: x8n187n
+          - id: frieren-clone
+            video: x8u5yzs
+          - id: nani-comp
+            video: x7w1fjh
+    steps:
+      - name: Download and verify 720p
+        env:
+          ID: ${{ matrix.id }}
+          VIDEO: ${{ matrix.video }}
+        run: |
+          python3 -m pip install --user yt-dlp
+          url="https://www.dailymotion.com/video/$VIDEO"
+          if ! timeout 60 python3 -m yt_dlp --no-playlist --socket-timeout 15 -F "$url" > formats.txt; then
+            echo "$ID FORMAT LIST FAILED" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat formats.txt
+          if ! grep -Eq '[0-9]{3,4}x(720|768|900|1080|1440|2160)([[:space:]]|$)' formats.txt; then
+            echo "$ID NO 720p+ FORMAT" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          if timeout 150 python3 -m yt_dlp --no-playlist --no-progress --retries 1 --fragment-retries 1 --socket-timeout 15 -f 'bv*[height>=720][height<=1080]+ba/b[height>=720][height<=1080]' -o 'sample.%(ext)s' "https://www.dailymotion.com/video/$VIDEO"; then
+            meta=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 sample.*)
+            echo "$ID PASS $meta" | tee -a "$GITHUB_STEP_SUMMARY"
+            awk -F, '$2>=720 {ok=1} END {exit !ok}' <<< "$meta"
+          else
+            echo "$ID FAIL download or format unavailable" | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
