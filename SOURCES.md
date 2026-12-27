@@ -62,4 +62,23 @@ Dailymotion run 52133796596: three Gear 5 uploads exposed no 720p+ format. Frier
 - Disambiguation: youtube-PCHxU7witPA is the Over 9000 compilation, not Family Feud.
 - This Fire: Archive MP3 lists 241.7 seconds. Exact recording remains unconfirmed and is not counted as the requested version.
 
-Current total: 6 exact scene slots with 720p+ media, two separate scene alternates, 11 audio-probed song candidates (10 excluding the unconfirmed This Fire recording), and 3 content-reviewed and Actions-verified memes. No render started.
+
+## Substitutions allowed — latest verification
+
+- Gear 5 transformation slot: use the separate 1920×1080 Luffy knocked out by Kaido scene above as the approved substitute. It is not the transformation. Levi round 2 remains an unassigned alternate.
+- Dailymotion run 52137454904: no files promoted; both short Gohan candidates and one Gear 5 upload had no listed 720p+ format; other jobs also exited unsuccessfully. Frieren clone still has no verified media source.
+
+### Archive substitute batch 52137685328: 5/8 technical passes
+
+- dbz-fusion: https://archive.org/download/dbz-movie-12-op/dbz%20movie%2012%20op.ia.mp4 — 1920×1040; Fusion Reborn opening, not a Gohan fight; unassigned.
+- eren-armored: https://archive.org/download/eren-vs.-armored-titan-part-2-attack-on-titan-season-2_202606/Eren%20Vs.%20Armored%20Titan%20(Part%202)%20-%20Attack%20On%20Titan%20Season%202.mp4 — 360p; rejected.
+- eren-zeke: https://archive.org/download/eren-zeke-vs-reiner-porco-and-pieck-full-fight-attack-on-titan-2022/Eren%20%26%20Zeke%20vs%20Reiner%2C%20Porco%20and%20Pieck%20FULL%20FIGHT%20%20%5BAttack%20on%20Titan%5D%202022.mp4 — 480p; rejected.
+- jjk-moments: https://archive.org/download/jujutsu-kaisen-ss-1-and-jujutsu-kaisen-ss-2-funny-and-dramatic-moments/JujutsuKaisenSs1AndJujutsuKaisenSs2FunnyAndDramaticMoments.mp4 — 360p; rejected.
+- vivid-vice: https://archive.org/download/jujutsu-kaisen-opening-2-full-vivid-viceby-who-ya-extended/Jujutsu%20Kaisen%20-%20Opening%202%20Full%E3%80%8EVIVID%20VICE%E3%80%8Fby%20Who-ya%20Extended.mp4 — audio passed; track substitute.
+- more-than-words: https://archive.org/download/jujutsu-kaisen-ending-4-more-than-words-4-k-60-fps-creditless-cc/Jujutsu%20Kaisen%20-%20Ending%204%20%E3%80%90more%20than%20words%E3%80%91%204K%2060FPS%20Creditless%20%7C%20CC.mp4 — audio passed; track substitute.
+- akari: https://archive.org/download/jujutsu-kaisen-season-2-ending-full-akari-by-soushi-sakiyama-lyrics/Jujutsu%20Kaisen%20Season%202%20-%20Ending%20FULL%20%22AKARI%22%20by%20Soushi%20Sakiyama%20(Lyrics).mp4 — audio passed; track substitute.
+- aot-parody: https://archive.org/download/attack-on-titan-voiceover-parody-part-2/Attack%20On%20Titan%20voiceover%20parody%20part%202.ia.mp4 — video/audio passed; content and cut range not checked.
+
+- Store Anime Meme: https://archive.org/download/store-anime-meme/Store%20anime%20meme.ia.mp4 — browser download and content review passed, usable approximately 00:46–00:51; Actions probe pending.
+
+Current total: 7/24 filled scene slots (6 exact, 1 Gear 5 substitute); 13/16 audio-probed song slots excluding the unconfirmed This Fire recording; 3/4 memes verified both by content and Actions. No full render started.
