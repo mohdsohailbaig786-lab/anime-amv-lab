@@ -189,6 +189,34 @@
       "url": "https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4",
       "height": 1080,
       "verified": true
+    },
+    "one-piece-elbaph": {
+      "kind": "scene",
+      "url": "https://archive.org/download/elbaph-arc-official-trailer-april-5-2026-one-piece-1080p-online-video-cutter.com/Elbaph%20Arc%20Official%20Trailer%20_%20April%205%2C%202026%20_%20ONE%20PIECE_1080p%20(online-video-cutter.com).mp4",
+      "height": 1080,
+      "verified": true
+    },
+    "frieren-s2": {
+      "kind": "scene",
+      "url": "https://archive.org/download/frieren-beyond-journey-s-end-season-2-official-trailer/Frieren_%20Beyond%20Journey_s%20End%20Season%202%20_%20OFFICIAL%20TRAILER.mp4",
+      "height": 1080,
+      "verified": true
+    },
+    "omae-alt": {
+      "kind": "meme",
+      "url": "https://archive.org/download/youtube-Tsq2TWAnnGY/Tsq2TWAnnGY.webm",
+      "height": 1080,
+      "verified": true
+    },
+    "nier-reaction": {
+      "kind": "meme",
+      "url": "https://archive.org/download/youtube-jTGOrSPCauQ/jTGOrSPCauQ.webm",
+      "height": 720,
+      "verified": true,
+      "reviewed_cut": [
+        2,
+        5
+      ]
     }
   },
   "excluded_low_resolution": [
@@ -204,7 +232,8 @@
       "frames": 1350,
       "source_pool": [
         "gear5-sub",
-        "levi"
+        "levi",
+        "one-piece-elbaph"
       ],
       "music_pool": [
         "linkin",
@@ -320,7 +349,9 @@
       "source_pool": [
         "gear5-sub",
         "nani-family-feud",
-        "over9000"
+        "over9000",
+        "omae-alt",
+        "nier-reaction"
       ],
       "music_pool": [
         "we-are",
@@ -388,7 +419,8 @@
         "naruto720",
         "ulquiorra",
         "cyberpunk",
-        "frieren-red-dragon"
+        "frieren-red-dragon",
+        "frieren-s2"
       ],
       "music_pool": [
         "more-than-words",
