@@ -4,55 +4,43 @@ on:
 permissions:
   contents: read
 jobs:
-  probe:
+  remote-seek:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
         include:
-          - scene: jjk-s1-trailer
-            url: 'https://archive.org/download/jujutsu-kaisen-official-trailer/JUJUTSU%20KAISEN%20_%20OFFICIAL%20TRAILER.mp4'
-          - scene: jjk-culling
-            url: 'https://archive.org/download/jujutsu-kaisen-the-culling-game-official-trailer-crunchyroll-1080p/JUJUTSU%20KAISEN%20The%20Culling%20Game%20_%20Official%20Trailer%20_%20Crunchyroll_1080p.mp4'
-          - scene: aot-final-trailer
-            url: 'https://archive.org/download/attack-on-titan-season-4-final-season-official-trailer-1080p-online-video-cutter.com/Attack%20on%20Titan%20Season%204%20(Final%20Season)%20-%20Official%20Trailer_1080p%20(online-video-cutter.com).mp4'
-          - scene: death-note-op1
-            url: 'https://archive.org/download/death-note-nc-op-1-2-bdrip-1080p/Death%20Note%20NCOP1%20BDRIP%201080p.mp4'
-          - scene: death-note-op2
-            url: 'https://archive.org/download/death-note-nc-op-1-2-bdrip-1080p/Death%20Note%20NCOP2%20BDRIP%201080p.mp4'
-          - scene: death-note-trailer
-            url: 'https://archive.org/download/death-note-official-trailer-crunchyroll-1080p/Death%20Note%20OFFICIAL%20TRAILER%20-%20Crunchyroll%20(1080p).ia.mp4'
-          - scene: opm-op1
-            url: 'https://archive.org/download/one-punch-man-opening-one-punch-the-hero-season-1/One%20Punch%20Man%20-%20Opening%20%5BONE%20PUNCH%20-%20THE%20HERO!!%5D%20Season%201.mp4'
-          - scene: frieren-s2-trailer
-            url: 'https://archive.org/download/frieren-beyond-journey-s-end-season-2-official-trailer/Frieren_%20Beyond%20Journey_s%20End%20Season%202%20_%20OFFICIAL%20TRAILER.mp4'
+          - id: B-UP-01
+            url: 'https://archive.org/download/329149893-637223131494688-2639289690915939514-n_202302/329149893_637223131494688_2639289690915939514_n.mp4'
+            stride: 60
+            end: 840
+          - id: B-UP-02
+            url: 'https://archive.org/download/luffyvslucci/luffyvslucci.ia.mp4'
+            stride: 480
+            end: 7680
+          - id: B-UP-03
+            url: 'https://archive.org/download/z-v-k/Z%20v%20K.ia.mp4'
+            stride: 240
+            end: 3840
     env:
-      SCENE: ${{ matrix.scene }}
       URL: ${{ matrix.url }}
+      ID: ${{ matrix.id }}
+      STRIDE: ${{ matrix.stride }}
+      END: ${{ matrix.end }}
     steps:
-      - name: Download and ffprobe
+      - name: Remote seek contact sheet
         shell: bash
         run: |
           set -euo pipefail
-          command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
-          case "$URL" in
-            https://www.dailymotion.com/video/*)
-              python3 -m pip install --user 'yt-dlp[default,curl-cffi]'
-              timeout 60 python3 -m yt_dlp --no-playlist -F "$URL" | tee formats.txt
-              grep -Eq '[0-9]+x(7[2-9][0-9]|[89][0-9]{2}|[1-9][0-9]{3})([[:space:]]|$)' formats.txt || { echo "$SCENE: no 720p+ format" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
-              timeout 200 python3 -m yt_dlp --no-playlist -f 'bv*[height>=720]+ba/b[height>=720]' --merge-output-format mkv -o 'clip.%(ext)s' "$URL"
-              ;;
-            https://archive.org/download/*)
-              curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 300 --max-filesize 1300000000 --silent --show-error "$URL" -o clip.mp4
-              ;;
-            *) exit 2 ;;
-          esac
-          files=(clip.*)
-          dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "${files[0]}")
-          printf '%s: %s — %s\n' "$SCENE" "$dims" "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
-          awk -F, '$2>=720 {ok=1} END {exit !ok}' <<< "$dims"
-          rate=1/4
-          if [ "$SCENE" = opm-op1 ]; then rate=1; fi
-          ffmpeg -hide_banner -loglevel error -i "${files[0]}" -vf "fps=$rate:start_time=0,scale=144:-2,tile=6x6" -frames:v 1 -q:v 9 sheet.jpg
-          { echo 'FRAME_SHEET_BEGIN'; base64 -w 120 sheet.jpg; echo 'FRAME_SHEET_END'; } >> "$GITHUB_STEP_SUMMARY"
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg >/dev/null)
+          seq 0 "$STRIDE" "$END" | xargs -P 5 -I '{}' bash -c '
+            s=$1; printf -v f "f%05d.jpg" "$s"
+            timeout 40 ffmpeg -nostdin -hide_banner -loglevel error -rw_timeout 12000000 -ss "$s" -i "$URL" -an -vf scale=160:90 -frames:v 1 -q:v 6 -y "$f" || rm -f "$f"
+          ' _ '{}'
+          shopt -s nullglob
+          frames=(f*.jpg)
+          test "${#frames[@]}" -gt 0
+          printf "file '%s'\n" "${frames[@]}" > images.txt
+          ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i images.txt -vf tile=6x4 -frames:v 1 -q:v 9 sheet.jpg
+          { echo "$ID FRAMES ${frames[*]}"; echo FRAME_SHEET_BEGIN; base64 -w 120 sheet.jpg; echo FRAME_SHEET_END; } >> "$GITHUB_STEP_SUMMARY"
