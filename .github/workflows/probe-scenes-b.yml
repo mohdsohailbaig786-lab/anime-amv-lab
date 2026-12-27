@@ -7,30 +7,22 @@ permissions: {}
 jobs:
   archive:
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 8
     steps:
-      - name: Probe archived trailer substitutes
+      - name: Probe follow-up sources
         run: |
           set -eu
           command -v ffprobe || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
-          while IFS='|' read -r label url; do
-            if ! curl -fsSL --max-time 22 --max-filesize 170000000 "$url" -o clip; then echo "FAIL download | $label | $url"; continue; fi
-            if ! dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x clip); then echo "FAIL ffprobe | $label | $url"; continue; fi
-            height="${dims#*x}"
-            if [[ "$height" =~ ^[0-9]+$ ]] && ((height >= 720)); then result=PASS; else result='FAIL height'; fi
-            echo "$result $dims | $label | $url"
-            echo "$result $dims | $label | $url" >> "$GITHUB_STEP_SUMMARY"
+          while IFS='|' read -r name url; do
+            if err=$(curl -fsSL --max-time 35 --max-filesize 170000000 "$url" -o clip 2>&1); then
+              if dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x clip); then
+                h="${dims#*x}"
+                if [[ "$h" =~ ^[0-9]+$ ]] && ((h >= 720)); then msg="PASS $dims"; else msg="FAIL height $dims"; fi
+              else msg='FAIL ffprobe'; fi
+            else msg="FAIL download $err"; fi
+            echo "$msg | $name | $url" | tee -a "$GITHUB_STEP_SUMMARY"
           done <<'SOURCES'
-          One Piece We Re Just Getting Started Trailer 1080p (online Video Cutter.com)|https://archive.org/download/one-piece-we-re-just-getting-started-trailer-1080p-online-video-cutter.com/One%20Piece%20_%20We%20re%20Just%20Getting%20Started%20Trailer_1080p%20(online-video-cutter.com).mp4
-          ONE PIECE ESTAMPIDA Tráiler Español DOBLADO (2019)|https://archive.org/download/trailer.mp4/ONE%20PIECE%20ESTAMPIDA%20Tr%C3%A1iler%20Espa%C3%B1ol%20DOBLADO%20(2019).mp4
-          One Piece: Episode 1000 - Official Teaser Trailer|https://archive.org/download/youtube-kKLlm_leopY/kKLlm_leopY.mkv
-          Trailer of season one second voyage of One Piece (1999- anime series)|https://archive.org/download/742066696e6420646174612061626f75/One%20Piece%20season%201%202nd%20voyage%20preview.mkv
-          Elbaph Arc Official Trailer April 5, 2026 ONE PIECE 1080p (online Video Cutter.com)|https://archive.org/download/elbaph-arc-official-trailer-april-5-2026-one-piece-1080p-online-video-cutter.com/Elbaph%20Arc%20Official%20Trailer%20_%20April%205%2C%202026%20_%20ONE%20PIECE_1080p%20(online-video-cutter.com).mp4
-          Bleach: Thousand-Year Blood War - Official Trailer 2 (2022) Johnny Yong Bosch, Michelle Ruff|https://archive.org/download/youtube-Pi_sIP-wjC0/Pi_sIP-wjC0.mkv
-          Yt 1s.com Official JUMP FESTA Trailer Bleach Thousand Year Blood War VIZ|https://archive.org/download/yt-1s.com-official-jump-festa-trailer-bleach-thousand-year-blood-war-viz/yt1s.com%20-%20Official%20JUMP%20FESTA%20Trailer%20%20Bleach%20ThousandYear%20Blood%20War%20%20VIZ.ia.mp4
-          BLEACH: Thousand-Year Blood War Final Part The Calamity - Official Final Trailer (English Subtitles)|https://archive.org/download/youtube-Hb57fdPj7LU/Hb57fdPj7LU.webm
-          BLEACH: Thousand-Year Blood War The Calamity - Official Theatrical Trailer (English Subtitles)|https://archive.org/download/youtube-0H3aIzOpIdo/0H3aIzOpIdo.webm
-          Cyberpunk Edgerunners Official Trailer Netflix Anime|https://archive.org/download/cyberpunk-edgerunners-official-trailer-netflix-anime/Cyberpunk%20Edgerunners%20%20Official%20Trailer%20%20Netflix%20Anime%20.ia.mp4
-          Cyberpunk: Edgerunners - Official Trailer (2022) Hiroyuki Imaishi, Hiromi Wakabayashi|https://archive.org/download/youtube-PXLkapBHD5w/PXLkapBHD5w.mkv
-          Cyberpunk: Edgerunners 2 - Official Teaser Trailer #3 (2026)|https://archive.org/download/youtube-r9vcNBthiM0/r9vcNBthiM0.webm
+          Dragon Ball Z: Bardock - The Father of Goku Ending (Instrumental, 720pHD)|https://archive.org/download/bardock-ending-instrumental-720p-hd/bardock%20ending%20instrumental%20720pHD.ia.mp4
+          Violet Evergarden Learning To Feel|https://archive.org/download/violet-evergarden-learning-to-feel/Violet%20Evergarden_%20Learning%20to%20Feel.ia.mp4
+          Naruto Opening Super Powers V 1|https://archive.org/download/narutov1/Naruto_Opening_Super%20Powers_V1.ia.mp4
           SOURCES
