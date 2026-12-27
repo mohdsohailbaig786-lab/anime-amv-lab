@@ -217,6 +217,69 @@
         2,
         5
       ]
+    },
+    "b-tr-01": {
+      "kind": "scene",
+      "url": "https://archive.org/download/one-piece-we-re-just-getting-started-trailer-1080p-online-video-cutter.com/One%20Piece%20_%20We%20re%20Just%20Getting%20Started%20Trailer_1080p%20(online-video-cutter.com).mp4",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "One Piece We Re Just Getting Started Trailer 1080p (online Video Cutter.com)"
+    },
+    "b-tr-02": {
+      "kind": "scene",
+      "url": "https://archive.org/download/trailer.mp4/ONE%20PIECE%20ESTAMPIDA%20Tr%C3%A1iler%20Espa%C3%B1ol%20DOBLADO%20(2019).mp4",
+      "height": 720,
+      "verified": true,
+      "editorial_label": "ONE PIECE ESTAMPIDA Tráiler Español DOBLADO (2019)"
+    },
+    "b-tr-03": {
+      "kind": "scene",
+      "url": "https://archive.org/download/youtube-kKLlm_leopY/kKLlm_leopY.mkv",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "One Piece: Episode 1000 - Official Teaser Trailer"
+    },
+    "b-tr-05": {
+      "kind": "scene",
+      "url": "https://archive.org/download/youtube-Pi_sIP-wjC0/Pi_sIP-wjC0.mkv",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "Bleach: Thousand-Year Blood War - Official Trailer 2 (2022) Johnny Yong Bosch, Michelle Ruff"
+    },
+    "b-tr-06": {
+      "kind": "scene",
+      "url": "https://archive.org/download/yt-1s.com-official-jump-festa-trailer-bleach-thousand-year-blood-war-viz/yt1s.com%20-%20Official%20JUMP%20FESTA%20Trailer%20%20Bleach%20ThousandYear%20Blood%20War%20%20VIZ.ia.mp4",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "Yt 1s.com Official JUMP FESTA Trailer Bleach Thousand Year Blood War VIZ"
+    },
+    "b-tr-07": {
+      "kind": "scene",
+      "url": "https://archive.org/download/youtube-Hb57fdPj7LU/Hb57fdPj7LU.webm",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "BLEACH: Thousand-Year Blood War Final Part The Calamity - Official Final Trailer (English Subtitles)"
+    },
+    "b-tr-08": {
+      "kind": "scene",
+      "url": "https://archive.org/download/cyberpunk-edgerunners-official-trailer-netflix-anime/Cyberpunk%20Edgerunners%20%20Official%20Trailer%20%20Netflix%20Anime%20.ia.mp4",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "Cyberpunk Edgerunners Official Trailer Netflix Anime"
+    },
+    "b-tr-09": {
+      "kind": "scene",
+      "url": "https://archive.org/download/youtube-r9vcNBthiM0/r9vcNBthiM0.webm",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "Cyberpunk: Edgerunners 2 - Official Teaser Trailer #3 (2026)"
+    },
+    "violet-learning-to-feel": {
+      "kind": "scene",
+      "url": "https://archive.org/download/violet-evergarden-learning-to-feel/Violet%20Evergarden_%20Learning%20to%20Feel.ia.mp4",
+      "height": 1080,
+      "verified": true,
+      "editorial_label": "Violet Evergarden: Learning to Feel, video essay substitute"
     }
   },
   "excluded_low_resolution": [
@@ -233,7 +296,8 @@
       "source_pool": [
         "gear5-sub",
         "levi",
-        "one-piece-elbaph"
+        "one-piece-elbaph",
+        "b-tr-01"
       ],
       "music_pool": [
         "linkin",
@@ -259,7 +323,8 @@
         "kakashi",
         "levi-round2-sub",
         "demon-slayer",
-        "tanjiro-nezuko-daki"
+        "tanjiro-nezuko-daki",
+        "b-tr-02"
       ],
       "music_pool": [
         "vivid-vice",
@@ -283,7 +348,8 @@
       "source_pool": [
         "fusion-sub",
         "bankai",
-        "ulquiorra"
+        "ulquiorra",
+        "b-tr-05"
       ],
       "music_pool": [
         "chala",
@@ -305,7 +371,8 @@
       "end_seconds": 465,
       "frames": 4050,
       "source_pool": [
-        "bankai"
+        "bankai",
+        "b-tr-06"
       ],
       "music_pool": [
         "deathnote-op2",
@@ -326,7 +393,9 @@
       "start_seconds": 465,
       "end_seconds": 630,
       "frames": 4950,
-      "source_pool": [],
+      "source_pool": [
+        "violet-learning-to-feel"
+      ],
       "music_pool": [
         "sincerely",
         "akari"
@@ -373,7 +442,9 @@
       "end_seconds": 900,
       "frames": 4500,
       "source_pool": [
-        "cyberpunk"
+        "cyberpunk",
+        "b-tr-08",
+        "b-tr-09"
       ],
       "music_pool": [
         "evanescence"
@@ -420,7 +491,9 @@
         "ulquiorra",
         "cyberpunk",
         "frieren-red-dragon",
-        "frieren-s2"
+        "frieren-s2",
+        "b-tr-03",
+        "b-tr-07"
       ],
       "music_pool": [
         "more-than-words",
