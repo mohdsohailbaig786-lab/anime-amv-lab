@@ -1,0 +1,44 @@
+name: Archive scene candidates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify streams
+        shell: bash
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          ok=0
+          while read -r id kind url; do
+            file=$(mktemp)
+            if curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 240 --max-filesize 800000000 --silent --show-error "$url" --output "$file"; then
+              probe=$(ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 "$file") || probe=''
+              if [ "$kind" = meme ]; then
+                valid=$(grep -m1 '^video' <<< "$probe" || true)
+              elif [ "$kind" = video ]; then
+                valid=$(awk -F, '$1=="video" && $3>=720 {print "yes"; exit}' <<< "$probe")
+              else
+                valid=$(grep -m1 '^audio' <<< "$probe" || true)
+              fi
+              if [ -n "$valid" ]; then
+                echo "$id PASS $(wc -c < "$file") bytes; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+                ok=$((ok+1))
+              else
+                echo "$id FAIL expected stream absent or below 720p; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "$id FAIL curl did not complete" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$file"
+          done <<'URLS'
+          gear5-kaido video https://archive.org/download/yt-5s.com-luffy-gear-5-gets-knocked-out-by-kaido-4-k-50fps-one-piece-episode-1074-1080p-48/yt5s.com-Luffy%20Gear%205%20gets%20Knocked%20Out%20by%20Kaido%20%5B4K%2050fps%5D%20One%20Piece%20Episode%201074-(1080p48).ia.mp4
+          gohan-cell video https://archive.org/download/gohan-vs-cell-full-fight/Gohan%20vs%20cell%20full%20fight.mp4
+          levi-zeke-1 video https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%201.ia.mp4
+          levi-zeke-2 video https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%202.ia.mp4
+          URLS
+          echo "Verified: $ok/4" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 4
