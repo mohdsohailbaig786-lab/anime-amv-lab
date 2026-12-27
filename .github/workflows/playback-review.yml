@@ -16,6 +16,7 @@ jobs:
           SOURCE: ${{ matrix.source }}
         run: |
           set -euo pipefail
+          command -v ffmpeg && command -v ffprobe || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
           mkdir previews
           if [ "$SOURCE" = daki ]; then
             url='https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4'
