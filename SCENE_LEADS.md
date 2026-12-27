@@ -1,7 +1,24 @@
 # Verified scene leads — hunter A
 
 
+
+
 | Slot | Anime | Scene | ffprobe frame size | Media | Evidence |
 |---|---|---|---|---|---|
 | AOT-ALT-02 | Attack on Titan | Levi vs. Zeke, round 2 (separate encounter from round 1; substitute for an open AoT slot) | 1920×1080 | [Archive MP4](https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%202.ia.mp4) | [ffprobe rerun](../../actions/runs/52140674171), job `levi-zeke-round-2` |
 | DS-DAKI-01 | Demon Slayer | Tanjiro & Nezuko vs. Daki (source is a longer cut; select the fight segment during edit) | 1920×1080 | [Archive MP4](https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4) | [ffprobe run](../../actions/runs/52140674171), job `tanjiro-nezuko-daki` |
+
+## Trailer and opening substitutes
+
+Five proposed slot assignments; ALT rows are backups, not extra slots. Dimensions verified by ffprobe; exact highlight footage and cut timestamps have not been reviewed.
+
+| Slot | Anime | Scene | ffprobe frame size | Media | Evidence |
+|---|---|---|---|---|---|
+| JJK-GOJO | Jujutsu Kaisen | Season 1 official trailer — trailer substitute; Gojo/Hollow Purple timestamp not verified | 1280×720 | [Archive file](https://archive.org/download/jujutsu-kaisen-official-trailer/JUJUTSU%20KAISEN%20_%20OFFICIAL%20TRAILER.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `jjk-s1-trailer` |
+| ALT-JJK-01 | Jujutsu Kaisen | The Culling Game official trailer — alternate trailer; do not count as a second slot | 1920×1080 | [Archive file](https://archive.org/download/jujutsu-kaisen-the-culling-game-official-trailer-crunchyroll-1080p/JUJUTSU%20KAISEN%20The%20Culling%20Game%20_%20Official%20Trailer%20_%20Crunchyroll_1080p.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `jjk-culling` |
+| AOT-EREN-MIKASA | Attack on Titan | Final Season official trailer — trailer substitute; exact Eren/Mikasa cut not verified | 1920×1080 | [Archive file](https://archive.org/download/attack-on-titan-season-4-final-season-official-trailer-1080p-online-video-cutter.com/Attack%20on%20Titan%20Season%204%20(Final%20Season)%20-%20Official%20Trailer_1080p%20(online-video-cutter.com).mp4) | [Run 52145612525](../../actions/runs/52145612525), job `aot-final-trailer` |
+| ALT-DN-OP1 | Death Note | Creditless OP1 — opening alternate, not the confrontation | 1920×1080 | [Archive file](https://archive.org/download/death-note-nc-op-1-2-bdrip-1080p/Death%20Note%20NCOP1%20BDRIP%201080p.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `death-note-op1` |
+| ALT-DN-OP2 | Death Note | Creditless OP2 — opening alternate, not the confrontation | 1920×1080 | [Archive file](https://archive.org/download/death-note-nc-op-1-2-bdrip-1080p/Death%20Note%20NCOP2%20BDRIP%201080p.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `death-note-op2` |
+| DN-LIGHT-L | Death Note | Crunchyroll anime trailer — trailer substitute, not a verified standalone confrontation | 1920×1080 | [Archive file](https://archive.org/download/death-note-official-trailer-crunchyroll-1080p/Death%20Note%20OFFICIAL%20TRAILER%20-%20Crunchyroll%20(1080p).ia.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `death-note-trailer` |
+| OPM-SAITAMA | One Punch Man | Season 1 opening excerpt (17.8 seconds) — opening substitute, not a full fight | 1920×1080 | [Archive file](https://archive.org/download/one-punch-man-opening-one-punch-the-hero-season-1/One%20Punch%20Man%20-%20Opening%20%5BONE%20PUNCH%20-%20THE%20HERO!!%5D%20Season%201.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `opm-op1` |
+| FRIEREN-01 | Frieren | Season 2 official trailer — trailer substitute, not the clone fight | 1920×1080 | [Archive file](https://archive.org/download/frieren-beyond-journey-s-end-season-2-official-trailer/Frieren_%20Beyond%20Journey_s%20End%20Season%202%20_%20OFFICIAL%20TRAILER.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `frieren-s2-trailer` |
