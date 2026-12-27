@@ -1,0 +1,44 @@
+name: Archive meme and opening probes
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify streams
+        shell: bash
+        run: |
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          ok=0
+          while read -r id kind url; do
+            file=$(mktemp)
+            if curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 105 --max-filesize 150000000 --silent --show-error "$url" --output "$file"; then
+              probe=$(ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 "$file") || probe=''
+              if [ "$kind" = meme ]; then
+                valid=$(grep -m1 '^video' <<< "$probe" || true)
+              elif [ "$kind" = video ]; then
+                valid=$(awk -F, '$1=="video" && $3>=720 {print "yes"; exit}' <<< "$probe")
+              else
+                valid=$(grep -m1 '^audio' <<< "$probe" || true)
+              fi
+              if [ -n "$valid" ]; then
+                echo "$id PASS $(wc -c < "$file") bytes; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+                ok=$((ok+1))
+              else
+                echo "$id FAIL expected stream absent or below 720p; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "$id FAIL curl did not complete" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$file"
+          done <<'URLS'
+          nani-family-feud meme https://archive.org/download/Nani_/Nani!-.mp4
+          potato-polish meme https://archive.org/download/ill-take-a-potato-chip-and-eat-it-but-in-polish/Ill%20take%20a%20potato%20chip%20and%20eat%20it%20but%20in%20polish.mp4
+          we-are audio https://archive.org/download/HK1999-04-07.daniel2015-03-13/WeAre-HiroshiKitadani.mp3
+          the-hero audio https://archive.org/download/official-video-jam-project-the-hero-one-punch-man-opening-theme/%5BOfficial%20Video%5D%20JAM%20Project%20-%20THE%20HERO%20!!%20-%20%20_One%20Punch%20Man_%20Opening%20Theme%20%E3%83%AF%E3%83%B3%E3%83%91%E3%83%B3%E3%83%9E%E3%83%B3.mp3
+          URLS
+          echo "Verified: $ok/4" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 4
