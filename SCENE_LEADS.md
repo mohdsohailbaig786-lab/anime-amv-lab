@@ -3,14 +3,21 @@
 
 
 
+
+
+
+
 | Slot | Anime | Scene | ffprobe frame size | Media | Evidence |
 |---|---|---|---|---|---|
 | AOT-ALT-02 | Attack on Titan | Levi vs. Zeke, round 2 (separate encounter from round 1; substitute for an open AoT slot) | 1920×1080 | [Archive MP4](https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%202.ia.mp4) | [ffprobe rerun](../../actions/runs/52140674171), job `levi-zeke-round-2` |
 | DS-DAKI-01 | Demon Slayer | Tanjiro & Nezuko vs. Daki (source is a longer cut; select the fight segment during edit) | 1920×1080 | [Archive MP4](https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4) | [ffprobe run](../../actions/runs/52140674171), job `tanjiro-nezuko-daki` |
 
+
 ## Trailer and opening substitutes
 
+
 Five proposed slot assignments; ALT rows are backups, not extra slots. Dimensions verified by ffprobe; exact highlight footage and cut timestamps have not been reviewed.
+
 
 | Slot | Anime | Scene | ffprobe frame size | Media | Evidence |
 |---|---|---|---|---|---|
@@ -22,3 +29,18 @@ Five proposed slot assignments; ALT rows are backups, not extra slots. Dimension
 | DN-LIGHT-L | Death Note | Crunchyroll anime trailer — trailer substitute, not a verified standalone confrontation | 1920×1080 | [Archive file](https://archive.org/download/death-note-official-trailer-crunchyroll-1080p/Death%20Note%20OFFICIAL%20TRAILER%20-%20Crunchyroll%20(1080p).ia.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `death-note-trailer` |
 | OPM-SAITAMA | One Punch Man | Season 1 opening excerpt (17.8 seconds) — opening substitute, not a full fight | 1920×1080 | [Archive file](https://archive.org/download/one-punch-man-opening-one-punch-the-hero-season-1/One%20Punch%20Man%20-%20Opening%20%5BONE%20PUNCH%20-%20THE%20HERO!!%5D%20Season%201.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `opm-op1` |
 | FRIEREN-01 | Frieren | Season 2 official trailer — trailer substitute, not the clone fight | 1920×1080 | [Archive file](https://archive.org/download/frieren-beyond-journey-s-end-season-2-official-trailer/Frieren_%20Beyond%20Journey_s%20End%20Season%202%20_%20OFFICIAL%20TRAILER.mp4) | [Run 52145612525](../../actions/runs/52145612525), job `frieren-s2-trailer` |
+
+## Source-time preview windows (FFmpeg frame review)
+
+[Extraction run 52146712839](../../actions/runs/52146712839) completed all eight files. Frames were sampled every four seconds (every second for OPM). These are approximate source-time trim windows for a first scrub, not frame-accurate in/out points or proof every shot in a window is continuous.
+
+| Source job | Preview window | What the extracted frames show |
+|---|---|---|
+| jjk-s1-trailer | 00:46–00:54 | Blue-toned combat/energy shot and debris; possible Gojo glimpse around 00:48, not confirmed as Hollow Purple. |
+| jjk-culling | 01:22–01:26 | White-uniformed fighter lunges; use as a combat insert, not a verified Gojo shot. |
+| aot-final-trailer | 01:18–01:27; alternate 01:50–01:54 | Golden transformation and fiery Titan battle imagery; separate roaring Titan close-up at the second window. Not verified as the Rumbling or a specific Mikasa shot. |
+| death-note-trailer | 01:10–01:22 | Light and L juxtaposed near 01:12, followed by L eye and face close-ups; trailer montage, not their meeting. |
+| death-note-op1 | 00:24–00:34 | Red apple into Light imagery; opening montage backup. |
+| death-note-op2 | 00:18–00:25 | L crouched in a neon frame, then a blue-toned cut; opening montage backup. |
+| opm-op1 | 00:06–00:09 | Saitama reveal and forward punch around 00:07–00:08; strongest clean action insert in the excerpt. Not Boros footage. |
+| frieren-s2-trailer | 00:22–00:34 | Frieren in the forest around 00:24, followed by warm and cool close-ups; not the clone fight. |
