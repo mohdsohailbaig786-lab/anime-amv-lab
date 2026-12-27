@@ -159,6 +159,30 @@
       "height": 1080,
       "substitutes_for": "open Attack on Titan slot",
       "ingest_run": 52133576621
+    },
+    "over9000": {
+      "kind": "meme",
+      "url": "https://archive.org/download/dragon-ball-z-its-over-9000-ocean-dub/Dragon%20Ball%20Z%20-%20It's%20Over%209000%20(Ocean%20Dub).avi",
+      "verified": true,
+      "height": 1080
+    },
+    "demon-slayer": {
+      "kind": "scene",
+      "url": "https://archive.org/download/demon-slayer-kimetsu-no-yaiba-infinity-castle-main-trailer/Demon%20Slayer%EF%BC%9A%20Kimetsu%20no%20Yaiba%20Infinity%20Castle%20%EF%BD%9C%20MAIN%20TRAILER.mp4",
+      "verified": true,
+      "height": 1080
+    },
+    "death-note": {
+      "kind": "scene",
+      "url": "https://archive.org/download/death-note-official-trailer-crunchyroll-1080p/Death%20Note%20OFFICIAL%20TRAILER%20-%20Crunchyroll%20(1080p).mp4",
+      "verified": true,
+      "height": 1080
+    },
+    "frieren-red-dragon": {
+      "kind": "scene",
+      "url": "https://archive.org/download/frieren-ep6-red-dragon/highlight.mp4",
+      "verified": true,
+      "height": 720
     }
   },
   "excluded_low_resolution": [
@@ -198,7 +222,8 @@
       "source_pool": [
         "naruto720",
         "kakashi",
-        "levi-round2-sub"
+        "levi-round2-sub",
+        "demon-slayer"
       ],
       "music_pool": [
         "vivid-vice",
@@ -287,7 +312,8 @@
       "frames": 3600,
       "source_pool": [
         "gear5-sub",
-        "nani-family-feud"
+        "nani-family-feud",
+        "over9000"
       ],
       "music_pool": [
         "we-are",
@@ -330,7 +356,8 @@
       "end_seconds": 1020,
       "frames": 3600,
       "source_pool": [
-        "levi"
+        "levi",
+        "death-note"
       ],
       "music_pool": [
         "guren"
@@ -353,7 +380,8 @@
       "source_pool": [
         "naruto720",
         "ulquiorra",
-        "cyberpunk"
+        "cyberpunk",
+        "frieren-red-dragon"
       ],
       "music_pool": [
         "more-than-words",
