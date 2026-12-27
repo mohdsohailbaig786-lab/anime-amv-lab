@@ -11,34 +11,32 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - scene: gojo-purple
-            url: https://www.dailymotion.com/video/x9dfhv2
-          - scene: gojo-purple-s2
-            url: https://www.dailymotion.com/video/xc8j6nq
-          - scene: gojo-toji
-            url: https://www.dailymotion.com/video/x8ur93o
-          - scene: gojo-toji-alt
-            url: https://www.dailymotion.com/video/xa2srvg
-          - scene: eren-reiner
-            url: https://www.dailymotion.com/video/x7p5vra
-          - scene: eren-reiner-s4
-            url: https://www.dailymotion.com/video/x7z0wbp
-          - scene: eren-reveal
-            url: https://www.dailymotion.com/video/x72t469
-          - scene: saitama-boros
-            url: https://www.dailymotion.com/video/x7v64u5
-          - scene: saitama-genos
-            url: https://www.dailymotion.com/video/x4uw0me
-          - scene: saitama-genos-alt
-            url: https://www.dailymotion.com/video/x3d3rg1
-          - scene: frieren-qual
-            url: https://www.dailymotion.com/video/x8qbrgb
-          - scene: frieren-aura
-            url: https://www.dailymotion.com/video/xathata
-          - scene: frieren-stark
-            url: https://www.dailymotion.com/video/xc1ryea
-          - scene: death-note-edit
-            url: https://www.dailymotion.com/video/x970ol6
+          - scene: jjk-hidden
+            url: 'https://archive.org/download/1434659607842-pgv-4ql-1747809762120/1434659607842-pgv4ql-1747809762120.mp4'
+          - scene: jjk-s1-trailer
+            url: 'https://archive.org/download/jujutsu-kaisen-official-trailer/JUJUTSU%20KAISEN%20_%20OFFICIAL%20TRAILER.mp4'
+          - scene: jjk-culling
+            url: 'https://archive.org/download/jujutsu-kaisen-the-culling-game-official-trailer-crunchyroll-1080p/JUJUTSU%20KAISEN%20The%20Culling%20Game%20_%20Official%20Trailer%20_%20Crunchyroll_1080p.mp4'
+          - scene: jjk-s3-alt
+            url: 'https://archive.org/download/jujutsu-kaisen-season-3-trailer/copy_5832374B-959E-499D-A168-3F74DDB62EA2.mp4'
+          - scene: jjk-op1
+            url: 'https://archive.org/download/jujutsu-kaisen-opening-1-4-k-60-fps-creditless/Jujutsu%20Kaisen%20-%20Opening%201%20%7C%204K%20%7C%2060FPS%20%7C%20Creditless%20%7C.mp4'
+          - scene: aot-op7
+            url: 'https://archive.org/download/frosted-fl-8kes-attack-on-titan-op-07-bd-1080p-hi-10-flac/%5BFrostedFl8kes%5D%20Attack%20on%20Titan%20OP%2007%20(BD%201080p%20Hi10%20FLAC).mkv'
+          - scene: aot-final-trailer
+            url: 'https://archive.org/download/attack-on-titan-season-4-final-season-official-trailer-1080p-online-video-cutter.com/Attack%20on%20Titan%20Season%204%20(Final%20Season)%20-%20Official%20Trailer_1080p%20(online-video-cutter.com).mp4'
+          - scene: aot-s1-trailer
+            url: 'https://archive.org/download/attack-on-titan-season-1-trailer-1080-p-hd/Attack%20on%20Titan%20Season%201%20Trailer(1080P_HD).ia.mp4'
+          - scene: death-note-op1
+            url: 'https://archive.org/download/death-note-nc-op-1-2-bdrip-1080p/Death%20Note%20NCOP1%20BDRIP%201080p.mp4'
+          - scene: death-note-op2
+            url: 'https://archive.org/download/death-note-nc-op-1-2-bdrip-1080p/Death%20Note%20NCOP2%20BDRIP%201080p.mp4'
+          - scene: death-note-trailer
+            url: 'https://archive.org/download/death-note-official-trailer-crunchyroll-1080p/Death%20Note%20OFFICIAL%20TRAILER%20-%20Crunchyroll%20(1080p).ia.mp4'
+          - scene: opm-op1
+            url: 'https://archive.org/download/one-punch-man-opening-one-punch-the-hero-season-1/One%20Punch%20Man%20-%20Opening%20%5BONE%20PUNCH%20-%20THE%20HERO!!%5D%20Season%201.mp4'
+          - scene: frieren-s2-trailer
+            url: 'https://archive.org/download/frieren-beyond-journey-s-end-season-2-official-trailer/Frieren_%20Beyond%20Journey_s%20End%20Season%202%20_%20OFFICIAL%20TRAILER.mp4'
     env:
       SCENE: ${{ matrix.scene }}
       URL: ${{ matrix.url }}
@@ -60,3 +58,4 @@ jobs:
               ;;
             *) exit 2 ;;
           esac
+
