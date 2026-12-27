@@ -1,0 +1,48 @@
+name: Archive substitute candidates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify streams
+        shell: bash
+        run: |
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          ok=0
+          while read -r id kind url; do
+            file=$(mktemp)
+            if curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 105 --max-filesize 150000000 --silent --show-error "$url" --output "$file"; then
+              probe=$(ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 "$file") || probe=''
+              if [ "$kind" = meme ]; then
+                valid=$(grep -m1 '^video' <<< "$probe" || true)
+              elif [ "$kind" = video ]; then
+                valid=$(awk -F, '$1=="video" && $3>=720 {print "yes"; exit}' <<< "$probe")
+              else
+                valid=$(grep -m1 '^audio' <<< "$probe" || true)
+              fi
+              if [ -n "$valid" ]; then
+                echo "$id PASS $(wc -c < "$file") bytes; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+                ok=$((ok+1))
+              else
+                echo "$id FAIL expected stream absent or below 720p; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "$id FAIL curl did not complete" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$file"
+          done <<'URLS'
+          dbz-fusion video https://archive.org/download/dbz-movie-12-op/dbz%20movie%2012%20op.ia.mp4
+          eren-armored video https://archive.org/download/eren-vs.-armored-titan-part-2-attack-on-titan-season-2_202606/Eren%20Vs.%20Armored%20Titan%20(Part%202)%20-%20Attack%20On%20Titan%20Season%202.mp4
+          eren-zeke video https://archive.org/download/eren-zeke-vs-reiner-porco-and-pieck-full-fight-attack-on-titan-2022/Eren%20%26%20Zeke%20vs%20Reiner%2C%20Porco%20and%20Pieck%20FULL%20FIGHT%20%20%5BAttack%20on%20Titan%5D%202022.mp4
+          jjk-moments video https://archive.org/download/jujutsu-kaisen-ss-1-and-jujutsu-kaisen-ss-2-funny-and-dramatic-moments/JujutsuKaisenSs1AndJujutsuKaisenSs2FunnyAndDramaticMoments.mp4
+          vivid-vice audio https://archive.org/download/jujutsu-kaisen-opening-2-full-vivid-viceby-who-ya-extended/Jujutsu%20Kaisen%20-%20Opening%202%20Full%E3%80%8EVIVID%20VICE%E3%80%8Fby%20Who-ya%20Extended.mp4
+          more-than-words audio https://archive.org/download/jujutsu-kaisen-ending-4-more-than-words-4-k-60-fps-creditless-cc/Jujutsu%20Kaisen%20-%20Ending%204%20%E3%80%90more%20than%20words%E3%80%91%204K%2060FPS%20Creditless%20%7C%20CC.mp4
+          akari audio https://archive.org/download/jujutsu-kaisen-season-2-ending-full-akari-by-soushi-sakiyama-lyrics/Jujutsu%20Kaisen%20Season%202%20-%20Ending%20FULL%20%22AKARI%22%20by%20Soushi%20Sakiyama%20(Lyrics).mp4
+          aot-parody meme https://archive.org/download/attack-on-titan-voiceover-parody-part-2/Attack%20On%20Titan%20voiceover%20parody%20part%202.ia.mp4
+          URLS
+          echo "Verified: $ok/8" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 8
