@@ -22,11 +22,9 @@ jobs:
           - scene: jjk-op1
             url: 'https://archive.org/download/jujutsu-kaisen-opening-1-4-k-60-fps-creditless/Jujutsu%20Kaisen%20-%20Opening%201%20%7C%204K%20%7C%2060FPS%20%7C%20Creditless%20%7C.mp4'
           - scene: aot-op7
-            url: 'https://archive.org/download/frosted-fl-8kes-attack-on-titan-op-07-bd-1080p-hi-10-flac/%5BFrostedFl8kes%5D%20Attack%20on%20Titan%20OP%2007%20(BD%201080p%20Hi10%20FLAC).mkv'
+            url: 'https://archive.org/download/frosted-fl-8kes-attack-on-titan-op-07-bd-1080p-hi-10-flac/%5BFrostedFl8kes%5D%20Attack%20on%20Titan%20OP%2007%20(BD%201080p%20Hi10%20FLAC).mp4'
           - scene: aot-final-trailer
             url: 'https://archive.org/download/attack-on-titan-season-4-final-season-official-trailer-1080p-online-video-cutter.com/Attack%20on%20Titan%20Season%204%20(Final%20Season)%20-%20Official%20Trailer_1080p%20(online-video-cutter.com).mp4'
-          - scene: aot-s1-trailer
-            url: 'https://archive.org/download/attack-on-titan-season-1-trailer-1080-p-hd/Attack%20on%20Titan%20Season%201%20Trailer(1080P_HD).ia.mp4'
           - scene: death-note-op1
             url: 'https://archive.org/download/death-note-nc-op-1-2-bdrip-1080p/Death%20Note%20NCOP1%20BDRIP%201080p.mp4'
           - scene: death-note-op2
@@ -58,4 +56,7 @@ jobs:
               ;;
             *) exit 2 ;;
           esac
-
+          files=(clip.*)
+          dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "${files[0]}")
+          printf '%s: %s — %s\n' "$SCENE" "$dims" "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          awk -F, '$2>=720 {ok=1} END {exit !ok}' <<< "$dims"
