@@ -3,12 +3,24 @@
 
 
 
+
+
+
+
 Only URLs and status are committed. Archive source listings do not establish redistribution rights. A PASS below proves curl and ffprobe worked on Actions, not editorial identity or permission. No full render is enabled.
 
 
 
 
+
+
+
+
 ## Verified on Actions — run 52131051516
+
+
+
+
 
 
 
@@ -22,7 +34,15 @@ Only URLs and status are committed. Archive source listings do not establish red
 
 
 
+
+
+
+
 ## Verified on Actions — Archive batch 52132798118
+
+
+
+
 
 
 
@@ -41,7 +61,15 @@ Only URLs and status are committed. Archive source listings do not establish red
 
 
 
+
+
+
+
 ## Other sources
+
+
+
+
 
 
 
@@ -52,7 +80,15 @@ Only URLs and status are committed. Archive source listings do not establish red
 
 
 
+
+
+
+
 ## Follow-up verification
+
+
+
+
 
 
 
@@ -61,39 +97,14 @@ Archive run 52133414222 verified these audio streams:
 - kaikai: https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3
 - gurenge: https://archive.org/download/demon-slayer-op-gurenge-by-li-sa-hd/Demon%20Slayer%20OP%20Gurenge%20by%20LiSA%20HD.mp3
 - chala: https://archive.org/download/dbz-cha-la-head-cha-la-flac/01.%20CHA-LA%20HEAD-CHA-LA.flac
-- this-fire: https://archive.org/download/my-song-47-franz-ferdinand-this-fire/My%20Song%2047%20Franz%20Ferdinand%20-%20This%20Fire.mp3
 
+## HD trailer and meme follow-up
 
+- One Piece Elbaph trailer (1080p substitute): https://archive.org/download/elbaph-arc-official-trailer-april-5-2026-one-piece-1080p-online-video-cutter.com/Elbaph%20Arc%20Official%20Trailer%20_%20April%205%2C%202026%20_%20ONE%20PIECE_1080p%20(online-video-cutter.com).mp4
+- Frieren Season 2 trailer (1080p substitute, not the clone fight): https://archive.org/download/frieren-beyond-journey-s-end-season-2-official-trailer/Frieren_%20Beyond%20Journey_s%20End%20Season%202%20_%20OFFICIAL%20TRAILER.mp4
+- Trailer run 52144522239: both passed; JJK Culling Game download did not complete and is excluded.
+- Omae copypasta (1080p, still image with narration; not the original anime scene): https://archive.org/download/youtube-Tsq2TWAnnGY/Tsq2TWAnnGY.webm
+- NieR reaction meme (730×720, narrow frame; use padding, reviewed 00:02–00:05): https://archive.org/download/youtube-jTGOrSPCauQ/jTGOrSPCauQ.webm
+- Meme run 52144762638: three technically passed; Kenosha montage excluded from the anime edit.
 
-
-This Fire is labeled Franz Ferdinand; exact recording/version unverified. Gojo candidate failed at 360p.
-
-
-
-
-- Gear 5 Luffy knocked out by Kaido: https://archive.org/download/yt-5s.com-luffy-gear-5-gets-knocked-out-by-kaido-4-k-50fps-one-piece-episode-1074-1080p-48/yt5s.com-Luffy%20Gear%205%20gets%20Knocked%20Out%20by%20Kaido%20%5B4K%2050fps%5D%20One%20Piece%20Episode%201074-(1080p48).ia.mp4 — 1920×1080 in run 52133576621 job log. This is an alternate Gear 5 scene, not the requested transformation.
-- Over 9000: https://archive.org/download/youtube-PCHxU7witPA/PCHxU7witPA.webm — downloaded and reviewed; Ocean dub exchange about 00:09–00:13.
-- Nani/Omae parody: https://archive.org/download/Nani_/Nani!-.mp4 — reviewed, Family Feud edit at 00:34–00:40; Actions ingestion passed in 52135686309.
-- Polish Death Note potato-chip scene: https://archive.org/download/ill-take-a-potato-chip-and-eat-it-but-in-polish/Ill%20take%20a%20potato%20chip%20and%20eat%20it%20but%20in%20polish.mp4 — reviewed at 00:00–00:12; Actions ingestion passed in 52135686309.
-- Rejected: the separate Archive upload titled OMAE WA MOU SHINDEIRU contained unrelated narration.
-
-
-
-
-Dailymotion run 52133796596: three Gear 5 uploads exposed no 720p+ format. Frieren clone and Nani compilation jobs failed; no files promoted.
-
-
-
-
-## Final checks on scene batch 52133576621
-
-
-
-
-- Levi vs Zeke round 1: https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%201.ia.mp4 — 1920×1080 video and audio; eligible for the Levi vs Beast Titan slot.
-
-## Hunter A merge — DS-DAKI-01
-
-- Tanjiro & Nezuko vs. Daki — 1920×1080, Hunter A Actions job `tanjiro-nezuko-daki`; longer cut, isolate fight during edit: https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4
-
-Current inventory: 13/24 scenes, 16/16 songs, 2/4 HD memes.
+Current inventory: 15/24 scenes, 16/16 songs, 4/4 HD memes.
