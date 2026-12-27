@@ -1,10 +1,16 @@
 # Hunter B — ffprobe-verified trailer substitutes
 
 
+
+
 Actions run: https://github.com/mohdsohailbaig786-lab/anime-amv-lab/actions/runs/52144320776
 
 
+
+
 The slot IDs below are proposed substitute slots, not edits to the render plan. Archive mirrors; resolution checked, editorial cuts and reuse rights not verified. No entry is the exact Zoro scene.
+
+
 
 
 | Proposed slot | Trailer substitute | Frame size | Direct media |
@@ -19,9 +25,21 @@ The slot IDs below are proposed substitute slots, not edits to the render plan. 
 | B-TR-08 | Cyberpunk Edgerunners Official Trailer Netflix Anime | 1920×1080 | <https://archive.org/download/cyberpunk-edgerunners-official-trailer-netflix-anime/Cyberpunk%20Edgerunners%20%20Official%20Trailer%20%20Netflix%20Anime%20.ia.mp4> |
 | B-TR-09 | Cyberpunk: Edgerunners 2 - Official Teaser Trailer #3 (2026) | 1920×1080 | <https://archive.org/download/youtube-r9vcNBthiM0/r9vcNBthiM0.webm> |
 
+
 ## Follow-up probes — run 52145645095
+
 
 | Proposed slot | Substitute | Frame size | Direct media |
 |---|---|---|---|
 | B-ALT-10 | Dragon Ball Z: Bardock - The Father of Goku Ending (Instrumental, 720pHD) — ending substitute; not a fight scene | 960×720 | <https://archive.org/download/bardock-ending-instrumental-720p-hd/bardock%20ending%20instrumental%20720pHD.ia.mp4> |
 | B-ALT-11 | Naruto Opening Super Powers V 1 — fan AMV; not a clean opening or scene | 1280×720 | <https://archive.org/download/narutov1/Naruto_Opening_Super%20Powers_V1.ia.mp4> |
+
+## UPGRADE — fight candidates
+
+Actions run 52146206752 remotely probed video dimensions. Full download, cut points and editorial identity were not independently verified. Zoro vs King is not the Celestial Dragon scene.
+
+| Proposed upgrade | Fight | Frame size | Direct media |
+|---|---|---|---|
+| B-UP-01 | Ichigo vs Byakuya | 1280×720 | <https://archive.org/download/329149893-637223131494688-2639289690915939514-n_202302/329149893_637223131494688_2639289690915939514_n.mp4> |
+| B-UP-02 | Luffy vs Lucci | 1920×1080 | <https://archive.org/download/luffyvslucci/luffyvslucci.ia.mp4> |
+| B-UP-03 | Zoro vs King | 1920×1080 | <https://archive.org/download/z-v-k/Z%20v%20K.mp4> |
