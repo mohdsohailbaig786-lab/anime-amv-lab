@@ -27,7 +27,6 @@ Only URLs and status are committed. Archive source listings do not establish red
 
 - Kaikai Kitan — metadata-listed MP3, not yet tested: https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3
 - Dailymotion batch 52132947415: no clips promoted. The tested Gear 5 upload returned requested format unavailable. Frieren vs Qual was tested as a substitute, not as Frieren vs Frieren.
-- Technical totals: 5 distinct scene entries with 720p+ streams, 5 songs with audio streams, 0 meme files. Verify actual scenes and song versions during shot logging; a media probe checks the container and streams, not the creative content. No render started.
 
 ## Follow-up verification
 
