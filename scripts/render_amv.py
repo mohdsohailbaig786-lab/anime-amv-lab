@@ -80,9 +80,20 @@ def main():
         base = pathlib.Path(tmp)
         media = {}
         parts = []
+        offsets = {}
         for i, (key, asset) in enumerate(assets.items()):
             p = base / f"source{i}"
-            run("curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https", "--retry", "1", "--max-time", ("900" if key == "tanjiro-nezuko-daki" else "240"), "--max-filesize", ("1300000000" if key == "tanjiro-nezuko-daki" else "800000000"), "-o", str(p), asset["url"])
+            window = asset.get("remote_window")
+            offsets[key] = 0
+            if window is not None:
+                lo, hi = window
+                if not (0 <= lo < hi and hi - lo <= 300):
+                    raise ValueError(f"Invalid remote seek window: {key}")
+                p = p.with_suffix(".mp4")
+                subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-rw_timeout", "30000000", "-protocol_whitelist", "https,tls,tcp", "-ss", str(lo), "-i", asset["url"], "-t", str(hi-lo), "-map", "0:v:0", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(p)], check=True, timeout=600)
+                offsets[key] = lo
+            else:
+                run("curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https", "--retry", "1", "--max-time", ("900" if key == "tanjiro-nezuko-daki" else "240"), "--max-filesize", ("1300000000" if key == "tanjiro-nezuko-daki" else "800000000"), "-o", str(p), asset["url"])
             streams = probe(p)["streams"]
             if asset["kind"] in {"scene", "meme"} and not any(s["codec_type"] == "video" and s.get("height", 0) >= 720 for s in streams):
                 raise ValueError(f"Video quality gate failed: {key}")
@@ -96,11 +107,11 @@ def main():
                 n = s["frames"]
                 rate = s.get("rate", 1)
                 tail = max(0, (n-3)/30)
-                treatment = FILTERS[i]
+                treatment = FILTERS[i] + ",noise=alls=3:allf=t,vignette=PI/7"
                 if s.get("impact"):
                     treatment += ",eq=contrast=1.18:enable='lt(t,0.075)'"
                 vf = f"setpts=(PTS-STARTPTS)/{rate},scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,{treatment},tpad=stop_mode=clone:stop_duration=1,fade=in:d=0.06,fade=out:st={tail}:d=0.07,format=yuv420p"
-                run("ffmpeg", "-v", "error", "-ss", str(s["start"]), "-i", str(media[s["source"]]), "-vf", vf, "-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(p))
+                run("ffmpeg", "-v", "error", "-ss", str(s["start"]-offsets[s["source"]]), "-i", str(media[s["source"]]), "-vf", vf, "-frames:v", str(n), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(p))
                 clips.append(p)
             vid = base / f"video{i}.mp4"
             concat(clips, vid)
