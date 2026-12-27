@@ -1,0 +1,27 @@
+name: Review excerpt contact sheets
+on: workflow_dispatch
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: playback-*
+          run-id: 52149422166
+          github-token: ${{ github.token }}
+          path: excerpts
+      - run: |
+          set -euo pipefail
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          mkdir sheets
+          for f in excerpts/playback-*/*.mp4; do
+            ffmpeg -v error -i "$f" -an -vf 'fps=1,scale=240:-2,tile=5x3' -frames:v 1 "sheets/$(basename "$f" .mp4).jpg"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: excerpt-contact-sheets
+          path: sheets/
+          if-no-files-found: error
