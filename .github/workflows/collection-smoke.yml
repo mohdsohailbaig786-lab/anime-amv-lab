@@ -1,0 +1,41 @@
+name: Anime collection smoke test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install downloader and media tools
+        run: |
+          python -m pip install 'yt-dlp[default]'
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          yt-dlp --version
+      - name: Download and probe three samples
+        shell: bash
+        run: |
+          mkdir -p samples
+          ok=0
+          printf '### Smoke test
+
+' >> "$GITHUB_STEP_SUMMARY"
+          while read -r slug id; do
+            if yt-dlp --no-playlist --socket-timeout 20 --retries 1 --fragment-retries 1 --download-sections '*00:00:00-00:00:08' -f 'bv*[height<=720]+ba/b[height<=720]' --merge-output-format mkv -o "samples/$slug.%(ext)s" "https://www.youtube.com/watch?v=$id" && ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 samples/"$slug".* | grep -q .; then
+              echo "- $slug: verified video stream" >> "$GITHUB_STEP_SUMMARY"
+              ok=$((ok+1))
+            else
+              echo "- $slug: download or probe failed; see logs" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done <<'SAMPLES'
+          naruto-01 qi2rByJed-E
+          frieren-01 quedt2IB9_Q
+          cyberpunk-01 YRL74JmhVgk
+          SAMPLES
+          echo "Verified clips: $ok/3" >> "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 3
