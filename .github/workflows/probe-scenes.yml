@@ -1,0 +1,43 @@
+name: Probe scenes - hunter A
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scene: tanjiro-nezuko-daki
+            url: https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4
+          - scene: frieren-clone-dm
+            url: https://www.dailymotion.com/video/x8u5yzs
+          - scene: levi-zeke-round-2
+            url: https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%202.ia.mp4
+    env:
+      SCENE: ${{ matrix.scene }}
+      URL: ${{ matrix.url }}
+    steps:
+      - name: Download and ffprobe
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$URL" in
+            https://www.dailymotion.com/video/*)
+              python3 -m pip install --user yt-dlp
+              timeout 60 python3 -m yt_dlp --no-playlist -F "$URL" | tee formats.txt
+              grep -Eq '[0-9]+x(720|768|900|1080|1440|2160)([[:space:]]|$)' formats.txt
+              timeout 200 python3 -m yt_dlp --no-playlist -f 'bv*[height>=720]+ba/b[height>=720]' --merge-output-format mkv -o 'clip.%(ext)s' "$URL"
+              ;;
+            https://archive.org/download/*)
+              curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 300 --max-filesize 1300000000 --silent --show-error "$URL" -o clip.mp4
+              ;;
+            *) exit 2 ;;
+          esac
+          files=(clip.*)
+          dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "${files[0]}")
+          printf '%s: %s — %s\n' "$SCENE" "$dims" "$URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          awk -F, '$2>=720 {ok=1} END {exit !ok}' <<< "$dims"
