@@ -31,10 +31,16 @@ def validate(plan):
     chapters = plan["chapters"]
     if len(chapters) != 10:
         raise ValueError("Plan needs ten ordered chapter entries")
+    cursor = 0
+    for duration, chapter in zip(DURATIONS, chapters):
+        if (chapter["start_seconds"], chapter["end_seconds"], chapter["frames"]) != (cursor, cursor + duration, 30 * duration):
+            raise ValueError("Chapter boundary or frame count differs from the edit script")
+        cursor += duration
+    print(f"Chapter timing valid: {len(chapters)} chapters, {cursor} seconds, {30 * cursor} frames")
     for kind, target in {"scene": 24, "song": 16, "meme": 4}.items():
         entries = [a for a in assets.values() if a["kind"] == kind and a.get("verified") is True]
         if len({a["url"] for a in entries}) != target:
-            raise ValueError(f"Need {target} unique verified {kind} URLs")
+            raise ValueError(f"Need {target} unique verified {kind} URLs; found {len({a['url'] for a in entries})}")
     for a in assets.values():
         u = urlparse(a["url"])
         if u.scheme != "https" or u.netloc != "archive.org" or not u.path.startswith("/download/"):
@@ -78,7 +84,7 @@ def main():
             p = base / f"source{i}"
             run("curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https", "--retry", "1", "--max-time", "240", "--max-filesize", "800000000", "-o", str(p), asset["url"])
             streams = probe(p)["streams"]
-            if asset["kind"] in {"scene", "meme"} and not any(s["codec_type"] == "video" and s.get("height", 0) >= (720 if asset["kind"] == "scene" else 1) for s in streams):
+            if asset["kind"] in {"scene", "meme"} and not any(s["codec_type"] == "video" and s.get("height", 0) >= 720 for s in streams):
                 raise ValueError(f"Video quality gate failed: {key}")
             if asset["kind"] == "song" and not any(s["codec_type"] == "audio" for s in streams):
                 raise ValueError(f"No audio stream: {key}")
