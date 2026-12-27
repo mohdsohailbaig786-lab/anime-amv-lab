@@ -1,0 +1,373 @@
+{
+  "status": "draft_blocked_on_sources_and_shot_timing",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_seconds": 1200,
+  "total_frames": 36000,
+  "requirements": {
+    "scene": 24,
+    "song": 16,
+    "meme": 4,
+    "minimum_video_height": 720
+  },
+  "assets": {
+    "naruto720": {
+      "kind": "scene",
+      "url": "https://archive.org/download/NarutoVsSasukeKokuten/Naruto%20vs%20Sasuke%20kokuten.wmv",
+      "verified": true,
+      "height": 720
+    },
+    "sincerely": {
+      "kind": "song",
+      "url": "https://archive.org/download/sincerely-album/01.%20Sincerely.mp3",
+      "verified": true
+    },
+    "kakashi": {
+      "kind": "scene",
+      "url": "https://archive.org/download/obito-becomes-ten-tails-kakashi-vs-obito-naruto-and-sasuke-vs-juubito-english-dub/Obito%20becomes%20ten%20tails%2C%20Kakashi%20vs%20Obito%2C%20Naruto%20and%20Sasuke%20vs%20Juubito%20(English%20Dub).ia.mp4",
+      "verified": true,
+      "height": 720
+    },
+    "bankai": {
+      "kind": "scene",
+      "url": "https://archive.org/download/ichigo-bankai/Ichigo%20Bankai.ia.mp4",
+      "verified": true,
+      "height": 720
+    },
+    "ulquiorra": {
+      "kind": "scene",
+      "url": "https://archive.org/download/ichigo-vs-ulquiorra/Ichigo%20vs%20ulquiorra.mp4",
+      "verified": true,
+      "height": 720
+    },
+    "evanescence": {
+      "kind": "song",
+      "url": "https://archive.org/download/bring-me-to-life-evanescence/Bring%20Me%20To%20Life%20-%20Evanescence.mp3",
+      "verified": true
+    },
+    "linkin": {
+      "kind": "song",
+      "url": "https://archive.org/download/in-the-end-linkin-park/In%20the%20End%20-%20Linkin%20Park.mp3",
+      "verified": true
+    },
+    "monster": {
+      "kind": "song",
+      "url": "https://archive.org/download/skillet-monster-lyrics/Skillet%20-%20Monster%20(Lyrics).mp3",
+      "verified": true
+    },
+    "cyberpunk": {
+      "kind": "scene",
+      "url": "https://archive.org/download/cyberpunk-edgerunners-cyberpsychosis-vs-ncpd.compressed/Cyberpunk%20Edgerunners%20%E3%80%8CCyberpsychosis%20vs%20NCPD%E3%80%8D.compressed.ia.mp4",
+      "verified": true,
+      "height": 1080
+    },
+    "guren": {
+      "kind": "song",
+      "url": "https://archive.org/download/guren-no-yumiya-linked-horizon/Guren%20no%20Yumiya(Linked%20Horizon).mp3",
+      "verified": true
+    },
+    "levi": {
+      "kind": "scene",
+      "url": "https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%201.ia.mp4",
+      "verified": true,
+      "height": 1080
+    },
+    "gear5-sub": {
+      "kind": "scene",
+      "url": "https://archive.org/download/yt-5s.com-luffy-gear-5-gets-knocked-out-by-kaido-4-k-50fps-one-piece-episode-1074-1080p-48/yt5s.com-Luffy%20Gear%205%20gets%20Knocked%20Out%20by%20Kaido%20%5B4K%2050fps%5D%20One%20Piece%20Episode%201074-(1080p48).ia.mp4",
+      "verified": true,
+      "height": 1080,
+      "substitutes_for": "Gear 5 transformation"
+    },
+    "fusion-sub": {
+      "kind": "scene",
+      "url": "https://archive.org/download/dbz-movie-12-op/dbz%20movie%2012%20op.ia.mp4",
+      "verified": true,
+      "height": 1040,
+      "substitutes_for": "Gohan vs Cell"
+    },
+    "kaikai": {
+      "kind": "song",
+      "url": "https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3",
+      "verified": true
+    },
+    "gurenge": {
+      "kind": "song",
+      "url": "https://archive.org/download/demon-slayer-op-gurenge-by-li-sa-hd/Demon%20Slayer%20OP%20Gurenge%20by%20LiSA%20HD.mp3",
+      "verified": true
+    },
+    "chala": {
+      "kind": "song",
+      "url": "https://archive.org/download/dbz-cha-la-head-cha-la-flac/01.%20CHA-LA%20HEAD-CHA-LA.flac",
+      "verified": true
+    },
+    "we-are": {
+      "kind": "song",
+      "url": "https://archive.org/download/HK1999-04-07.daniel2015-03-13/WeAre-HiroshiKitadani.mp3",
+      "verified": true
+    },
+    "the-hero": {
+      "kind": "song",
+      "url": "https://archive.org/download/official-video-jam-project-the-hero-one-punch-man-opening-theme/%5BOfficial%20Video%5D%20JAM%20Project%20-%20THE%20HERO%20!!%20-%20%20_One%20Punch%20Man_%20Opening%20Theme%20%E3%83%AF%E3%83%B3%E3%83%91%E3%83%B3%E3%83%9E%E3%83%B3.mp3",
+      "verified": true
+    },
+    "vivid-vice": {
+      "kind": "song",
+      "url": "https://archive.org/download/jujutsu-kaisen-opening-2-full-vivid-viceby-who-ya-extended/Jujutsu%20Kaisen%20-%20Opening%202%20Full%E3%80%8EVIVID%20VICE%E3%80%8Fby%20Who-ya%20Extended.mp4",
+      "verified": true
+    },
+    "more-than-words": {
+      "kind": "song",
+      "url": "https://archive.org/download/jujutsu-kaisen-ending-4-more-than-words-4-k-60-fps-creditless-cc/Jujutsu%20Kaisen%20-%20Ending%204%20%E3%80%90more%20than%20words%E3%80%91%204K%2060FPS%20Creditless%20%7C%20CC.mp4",
+      "verified": true
+    },
+    "akari": {
+      "kind": "song",
+      "url": "https://archive.org/download/jujutsu-kaisen-season-2-ending-full-akari-by-soushi-sakiyama-lyrics/Jujutsu%20Kaisen%20Season%202%20-%20Ending%20FULL%20%22AKARI%22%20by%20Soushi%20Sakiyama%20(Lyrics).mp4",
+      "verified": true
+    },
+    "idol": {
+      "kind": "song",
+      "url": "https://archive.org/download/spoti-downloader.com-yoasobi/SpotiDownloader.com%20-%20%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%20-%20YOASOBI.mp3",
+      "verified": true
+    },
+    "hunter1999": {
+      "kind": "song",
+      "url": "https://archive.org/download/hunter-x-hunter-series-1999-anime-opening/Hunter%20x%20Hunter%20Series%20(1999)%20anime%20opening.mp3",
+      "verified": true
+    },
+    "deathnote-op2": {
+      "kind": "song",
+      "url": "https://archive.org/download/tvtunes_20245/Death%20Note%20-%20Opening%202%20-%20Full.mp3",
+      "verified": true
+    },
+    "nani-family-feud": {
+      "kind": "meme",
+      "url": "https://archive.org/download/Nani_/Nani!-.mp4",
+      "verified": true,
+      "height": 720,
+      "reviewed_cut": [
+        34,
+        40
+      ]
+    }
+  },
+  "excluded_low_resolution": [
+    "Over 9000",
+    "Polish potato-chip meme",
+    "Store Anime Meme"
+  ],
+  "chapters": [
+    {
+      "title": "Hook",
+      "start_seconds": 0,
+      "end_seconds": 45,
+      "frames": 1350,
+      "source_pool": [
+        "gear5-sub",
+        "levi"
+      ],
+      "music_pool": [
+        "linkin",
+        "idol"
+      ],
+      "effects_intent": [
+        "luma title",
+        "freeze silhouettes",
+        "impact accents"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Action AMV",
+      "start_seconds": 45,
+      "end_seconds": 195,
+      "frames": 4500,
+      "source_pool": [
+        "naruto720",
+        "kakashi"
+      ],
+      "music_pool": [
+        "vivid-vice",
+        "monster"
+      ],
+      "effects_intent": [
+        "speed ramps",
+        "directional blur",
+        "whip cuts"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Aura / velocity",
+      "start_seconds": 195,
+      "end_seconds": 330,
+      "frames": 4050,
+      "source_pool": [
+        "fusion-sub",
+        "bankai",
+        "ulquiorra"
+      ],
+      "music_pool": [
+        "chala",
+        "gurenge"
+      ],
+      "effects_intent": [
+        "face-safe glow",
+        "key-pose impact",
+        "matched silhouettes"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Manga / typography",
+      "start_seconds": 330,
+      "end_seconds": 465,
+      "frames": 4050,
+      "source_pool": [
+        "bankai"
+      ],
+      "music_pool": [
+        "deathnote-op2",
+        "kaikai"
+      ],
+      "effects_intent": [
+        "halftone",
+        "ink wipes",
+        "animated typography"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Romance / slice-of-life",
+      "start_seconds": 465,
+      "end_seconds": 630,
+      "frames": 4950,
+      "source_pool": [],
+      "music_pool": [
+        "sincerely",
+        "akari"
+      ],
+      "effects_intent": [
+        "parallax",
+        "light leaks",
+        "J/L dialogue cuts"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Chibi / meme",
+      "start_seconds": 630,
+      "end_seconds": 750,
+      "frames": 3600,
+      "source_pool": [
+        "gear5-sub",
+        "nani-family-feud"
+      ],
+      "music_pool": [
+        "we-are",
+        "the-hero"
+      ],
+      "effects_intent": [
+        "snap zoom",
+        "freeze caption",
+        "comedy silence"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Cyberpunk / mecha",
+      "start_seconds": 750,
+      "end_seconds": 900,
+      "frames": 4500,
+      "source_pool": [
+        "cyberpunk"
+      ],
+      "music_pool": [
+        "evanescence"
+      ],
+      "effects_intent": [
+        "RGB offset",
+        "glitch transitions",
+        "HUD overlays"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Suspense",
+      "start_seconds": 900,
+      "end_seconds": 1020,
+      "frames": 3600,
+      "source_pool": [
+        "levi"
+      ],
+      "music_pool": [
+        "guren"
+      ],
+      "effects_intent": [
+        "split frame",
+        "shadow masks",
+        "audio dropout"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "2.5D finale",
+      "start_seconds": 1020,
+      "end_seconds": 1170,
+      "frames": 4500,
+      "source_pool": [
+        "naruto720",
+        "ulquiorra",
+        "cyberpunk"
+      ],
+      "music_pool": [
+        "more-than-words",
+        "hunter1999"
+      ],
+      "effects_intent": [
+        "layered plates",
+        "eased drift",
+        "beat-matched callbacks"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    },
+    {
+      "title": "Credits",
+      "start_seconds": 1170,
+      "end_seconds": 1200,
+      "frames": 900,
+      "source_pool": [],
+      "music_pool": [
+        "sincerely"
+      ],
+      "effects_intent": [
+        "masked credits",
+        "layered drift",
+        "final fade"
+      ],
+      "shots": [],
+      "music": [],
+      "timing_status": "awaiting shot and beat logging"
+    }
+  ]
+}
