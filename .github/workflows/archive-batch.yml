@@ -1,0 +1,46 @@
+name: Archive source batch
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify streams
+        shell: bash
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+          ok=0
+          while read -r id kind url; do
+            file=$(mktemp)
+            if curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 105 --max-filesize 150000000 --silent --show-error "$url" --output "$file"; then
+              probe=$(ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 "$file") || probe=''
+              if [ "$kind" = video ]; then
+                valid=$(awk -F, '$1=="video" && $3>=720 {print "yes"; exit}' <<< "$probe")
+              else
+                valid=$(grep -m1 '^audio' <<< "$probe" || true)
+              fi
+              if [ -n "$valid" ]; then
+                echo "$id PASS $(wc -c < "$file") bytes; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+                ok=$((ok+1))
+              else
+                echo "$id FAIL expected stream absent or below 720p; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "$id FAIL curl did not complete" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$file"
+          done <<'URLS'
+          naruto720 video https://archive.org/download/NarutoVsSasukeKokuten/Naruto%20vs%20Sasuke%20kokuten.wmv
+          sincerely audio https://archive.org/download/sincerely-album/01.%20Sincerely.mp3
+          kakashi video https://archive.org/download/obito-becomes-ten-tails-kakashi-vs-obito-naruto-and-sasuke-vs-juubito-english-dub/Obito%20becomes%20ten%20tails%2C%20Kakashi%20vs%20Obito%2C%20Naruto%20and%20Sasuke%20vs%20Juubito%20(English%20Dub).ia.mp4
+          bankai video https://archive.org/download/ichigo-bankai/Ichigo%20Bankai.ia.mp4
+          ulquiorra video https://archive.org/download/ichigo-vs-ulquiorra/Ichigo%20vs%20ulquiorra.mp4
+          evanescence audio https://archive.org/download/bring-me-to-life-evanescence/Bring%20Me%20To%20Life%20-%20Evanescence.mp3
+          linkin audio https://archive.org/download/in-the-end-linkin-park/In%20the%20End%20-%20Linkin%20Park.mp3
+          monster audio https://archive.org/download/skillet-monster-lyrics/Skillet%20-%20Monster%20(Lyrics).mp3
+          URLS
+          echo "Verified: $ok/8" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 8
