@@ -82,7 +82,7 @@ def main():
         parts = []
         for i, (key, asset) in enumerate(assets.items()):
             p = base / f"source{i}"
-            run("curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https", "--retry", "1", "--max-time", "240", "--max-filesize", "800000000", "-o", str(p), asset["url"])
+            run("curl", "-fsSL", "--proto", "=https", "--proto-redir", "=https", "--retry", "1", "--max-time", ("900" if key == "tanjiro-nezuko-daki" else "240"), "--max-filesize", ("1300000000" if key == "tanjiro-nezuko-daki" else "800000000"), "-o", str(p), asset["url"])
             streams = probe(p)["streams"]
             if asset["kind"] in {"scene", "meme"} and not any(s["codec_type"] == "video" and s.get("height", 0) >= 720 for s in streams):
                 raise ValueError(f"Video quality gate failed: {key}")
