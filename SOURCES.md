@@ -28,3 +28,21 @@ Only URLs and status are committed. Archive source listings do not establish red
 - Kaikai Kitan — metadata-listed MP3, not yet tested: https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3
 - Dailymotion batch 52132947415: no clips promoted. The tested Gear 5 upload returned requested format unavailable. Frieren vs Qual was tested as a substitute, not as Frieren vs Frieren.
 - Technical totals: 5 distinct scene entries with 720p+ streams, 5 songs with audio streams, 0 meme files. Verify actual scenes and song versions during shot logging; a media probe checks the container and streams, not the creative content. No render started.
+
+## Follow-up verification
+
+Archive run 52133414222 verified these audio streams:
+- kaikai: https://archive.org/download/jujutsu-kaisen-op-1-eve-kaikai-kitan/Jujutsu%20Kaisen%20OP%201%20-%E3%80%8EEve%20-%20Kaikai%20Kitan%E3%80%8F.mp3
+- gurenge: https://archive.org/download/demon-slayer-op-gurenge-by-li-sa-hd/Demon%20Slayer%20OP%20Gurenge%20by%20LiSA%20HD.mp3
+- chala: https://archive.org/download/dbz-cha-la-head-cha-la-flac/01.%20CHA-LA%20HEAD-CHA-LA.flac
+- this-fire: https://archive.org/download/my-song-47-franz-ferdinand-this-fire/My%20Song%2047%20Franz%20Ferdinand%20-%20This%20Fire.mp3
+
+This Fire is labeled Franz Ferdinand; exact recording/version unverified. Gojo candidate failed at 360p.
+
+- Gear 5 Luffy knocked out by Kaido: https://archive.org/download/yt-5s.com-luffy-gear-5-gets-knocked-out-by-kaido-4-k-50fps-one-piece-episode-1074-1080p-48/yt5s.com-Luffy%20Gear%205%20gets%20Knocked%20Out%20by%20Kaido%20%5B4K%2050fps%5D%20One%20Piece%20Episode%201074-(1080p48).ia.mp4 — 1920×1080 in run 52133576621 job log. This is an alternate Gear 5 scene, not the requested transformation.
+- Over 9000: https://archive.org/download/youtube-PCHxU7witPA/PCHxU7witPA.webm — downloaded and reviewed; Ocean dub exchange about 00:09–00:13.
+- Nani/Omae parody: https://archive.org/download/Nani_/Nani!-.mp4 — reviewed, Family Feud edit at 00:34–00:40; Actions ingestion not yet verified.
+- Polish Death Note potato-chip scene: https://archive.org/download/ill-take-a-potato-chip-and-eat-it-but-in-polish/Ill%20take%20a%20potato%20chip%20and%20eat%20it%20but%20in%20polish.mp4 — reviewed at 00:00–00:12; Actions ingestion not yet verified.
+- Rejected: the separate Archive upload titled OMAE WA MOU SHINDEIRU contained unrelated narration.
+
+Dailymotion run 52133796596: three Gear 5 uploads exposed no 720p+ format. Frieren clone and Nani compilation jobs failed; no files promoted.
