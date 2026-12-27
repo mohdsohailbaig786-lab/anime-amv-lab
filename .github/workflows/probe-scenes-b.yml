@@ -14,15 +14,14 @@ jobs:
           set -eu
           command -v ffprobe || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
           while IFS='|' read -r name url; do
-            if err=$(curl -fsSL --max-time 35 --max-filesize 170000000 "$url" -o clip 2>&1); then
-              if dims=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x clip); then
-                h="${dims#*x}"
-                if [[ "$h" =~ ^[0-9]+$ ]] && ((h >= 720)); then msg="PASS $dims"; else msg="FAIL height $dims"; fi
-              else msg='FAIL ffprobe'; fi
-            else msg="FAIL download $err"; fi
+            if dims=$(timeout 35 ffprobe -v error -rw_timeout 8000000 -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x "$url" 2>err); then
+              h="${dims#*x}"
+              if [[ "$h" =~ ^[0-9]+$ ]] && ((h >= 720)); then msg="PASS remote $dims"; else msg="FAIL height $dims"; fi
+            else msg="FAIL remote $(tr '\n' ' ' < err)"; fi
             echo "$msg | $name | $url" | tee -a "$GITHUB_STEP_SUMMARY"
           done <<'SOURCES'
-          Dragon Ball Z: Bardock - The Father of Goku Ending (Instrumental, 720pHD)|https://archive.org/download/bardock-ending-instrumental-720p-hd/bardock%20ending%20instrumental%20720pHD.ia.mp4
-          Violet Evergarden Learning To Feel|https://archive.org/download/violet-evergarden-learning-to-feel/Violet%20Evergarden_%20Learning%20to%20Feel.ia.mp4
-          Naruto Opening Super Powers V 1|https://archive.org/download/narutov1/Naruto_Opening_Super%20Powers_V1.ia.mp4
+          Ichigo vs Byakuya|https://archive.org/download/329149893-637223131494688-2639289690915939514-n_202302/329149893_637223131494688_2639289690915939514_n.mp4
+          Ichigo vs Byakuya|https://archive.org/download/329149893-637223131494688-2639289690915939514-n/329149893_637223131494688_2639289690915939514_n.mp4
+          Luffy vs Lucci|https://archive.org/download/luffyvslucci/luffyvslucci.ia.mp4
+          Zoro vs King|https://archive.org/download/z-v-k/Z%20v%20K.mp4
           SOURCES
