@@ -26,3 +26,15 @@ These are editorial candidates, not downloaded or cleared assets. Timecode and s
 
 ## Intake and QA
 Record series, scene, publisher, exact watch URL, language/dub, start/end, file path, and ffprobe video/audio status. Keep a separate failure log for unavailable uploads, regional differences, runner errors and missing streams. Run the three-input smoke test first; do not report an item as downloaded based on a URL or a queued run.
+
+## Internet Archive fallback — December 27, 2026
+
+| Candidate | Source metadata | Smoke-test status |
+|---|---|---|
+| Naruto vs Sasuke | https://archive.org/metadata/NarutoVsSasukeKokuten | The 16,576,294-byte MP4 is 640×360; the 1280×720 WMV is 97,630,399 bytes. Neither meets both upload constraints. |
+| Naruto final-battle AMV | https://archive.org/metadata/naruto-amv-naruto-vs-sasuke-final-battle-full-fight-by-ani-sman | 640×360, 26,609,537 bytes; already an AMV, not the clean clip. |
+| Cyberpunk: Cyberpsychosis vs NCPD | https://archive.org/metadata/cyberpunk-edgerunners-cyberpsychosis-vs-ncpd.compressed | 1920×1080, 96,662,731 bytes; too large for the requested web-upload route. |
+| Frieren vs Frieren | Internet Archive exact-title check | No matching item verified. |
+| Guren no Yumiya | https://archive.org/metadata/guren-no-yumiya-linked-horizon | An MP3 is listed at 10,113,977 bytes; a catalogue lead, not an acquired file. |
+
+Cobalt repeatedly timed out at Turnstile. No source media has been committed. Archive metadata is not proof of availability from an Actions runner.
