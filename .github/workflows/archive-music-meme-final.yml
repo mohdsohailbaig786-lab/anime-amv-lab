@@ -1,0 +1,47 @@
+name: Archive final music and meme candidates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify streams
+        shell: bash
+        run: |
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          ok=0
+          while read -r id kind url; do
+            file=$(mktemp)
+            if curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 105 --max-filesize 150000000 --silent --show-error "$url" --output "$file"; then
+              probe=$(ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 "$file") || probe=''
+              if [ "$kind" = meme ]; then
+                valid=$(grep -m1 '^video' <<< "$probe" || true)
+              elif [ "$kind" = video ]; then
+                valid=$(awk -F, '$1=="video" && $3>=720 {print "yes"; exit}' <<< "$probe")
+              else
+                valid=$(grep -m1 '^audio' <<< "$probe" || true)
+              fi
+              if [ -n "$valid" ]; then
+                echo "$id PASS $(wc -c < "$file") bytes; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+                ok=$((ok+1))
+              else
+                echo "$id FAIL expected stream absent or below 720p; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "$id FAIL curl did not complete" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$file"
+          done <<'URLS'
+          store-meme meme https://archive.org/download/store-anime-meme/Store%20anime%20meme.ia.mp4
+          idol audio https://archive.org/download/spoti-downloader.com-yoasobi/SpotiDownloader.com%20-%20%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%20-%20YOASOBI.mp3
+          hunter1999 audio https://archive.org/download/hunter-x-hunter-series-1999-anime-opening/Hunter%20x%20Hunter%20Series%20(1999)%20anime%20opening.mp3
+          deathnote-op2 audio https://archive.org/download/tvtunes_20245/Death%20Note%20-%20Opening%202%20-%20Full.mp3
+          jjk-op1 video https://archive.org/download/jujutsu-kaisen-op-1-ncbd-1080/JujutsuKaisen-OP1-NCBD1080.webm
+          jjk-season2-op2 video https://archive.org/download/jujutsu-kaisen-s-2-op-2-ncbd-1080/JujutsuKaisenS2-OP2-NCBD1080.webm
+          eren-reiner video https://archive.org/download/eren-vs-reiner-armoured-titan-round-2-full-fight-attack-on-titan-season-3-part-2/Eren%20vs%20Reiner%20'Armoured%20Titan'%20Round%202%20Full%20Fight%20%20Attack%20on%20Titan%20Season%203%20Part%202.mp4
+          URLS
+          echo "Verified: $ok/7" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 7
