@@ -1,0 +1,43 @@
+name: Archive meme candidate probes
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Download and verify streams
+        shell: bash
+        run: |
+          command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          ok=0
+          while read -r id kind url; do
+            file=$(mktemp)
+            if curl --fail --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --max-time 105 --max-filesize 150000000 --silent --show-error "$url" --output "$file"; then
+              probe=$(ffprobe -v error -show_entries stream=codec_type,width,height -of csv=p=0 "$file") || probe=''
+              if [ "$kind" = meme ]; then
+                valid=$(grep -m1 '^video' <<< "$probe" || true)
+              elif [ "$kind" = video ]; then
+                valid=$(awk -F, '$1=="video" && $3>=720 {print "yes"; exit}' <<< "$probe")
+              else
+                valid=$(grep -m1 '^audio' <<< "$probe" || true)
+              fi
+              if [ -n "$valid" ]; then
+                echo "$id PASS $(wc -c < "$file") bytes; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+                ok=$((ok+1))
+              else
+                echo "$id FAIL expected stream absent or below 720p; $probe" | tee -a "$GITHUB_STEP_SUMMARY"
+              fi
+            else
+              echo "$id FAIL curl did not complete" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+            rm -f "$file"
+          done <<'URLS'
+          omae-kenosha video https://archive.org/download/youtube-tvpm6kQioZs/tvpm6kQioZs.mkv
+          omae-alt video https://archive.org/download/youtube-Tsq2TWAnnGY/Tsq2TWAnnGY.webm
+          nier-reaction video https://archive.org/download/youtube-jTGOrSPCauQ/jTGOrSPCauQ.webm
+          URLS
+          echo "Verified: $ok/3" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$ok" -eq 3
