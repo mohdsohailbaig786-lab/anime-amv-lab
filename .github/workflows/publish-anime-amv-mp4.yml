@@ -1,0 +1,26 @@
+name: Publish anime AMV MP4
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: anime-amv-1080p
+          run-id: '52150815958'
+          github-token: ${{ github.token }}
+          path: artifact
+      - name: Publish standalone MP4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mapfile -d '' videos < <(find artifact -type f -name anime-amv.mp4 -print0)
+          test "${#videos[@]}" -eq 1
+          test -s "${videos[0]}"
+          gh release create anime-amv-1080p-52150815958 "${videos[0]}" --target bde8147f1fbcdb389e28cc01244f75c89d00e3bf --title 'Anime AMV — 1080p' --notes 'Standalone MP4 from Actions run 52150815958. No ZIP extraction needed.'
