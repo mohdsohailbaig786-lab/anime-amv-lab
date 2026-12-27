@@ -1,0 +1,22 @@
+name: AMV source timing audit
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan streams and log timing candidates
+        run: |
+          command -v ffmpeg && command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python3 scripts/audit_source_timing.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: amv-timing-audit
+          path: |
+            SOURCE_TIMING_PROBE.json
+            daki-*.jpg
+          if-no-files-found: error
