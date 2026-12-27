@@ -22,9 +22,7 @@ jobs:
         run: |
           mkdir -p samples
           ok=0
-          printf '### Smoke test
-
-' >> "$GITHUB_STEP_SUMMARY"
+          echo '### Smoke test' >> "$GITHUB_STEP_SUMMARY"
           while read -r slug id; do
             if yt-dlp --no-playlist --socket-timeout 20 --retries 1 --fragment-retries 1 --download-sections '*00:00:00-00:00:08' -f 'bv*[height<=720]+ba/b[height<=720]' --merge-output-format mkv -o "samples/$slug.%(ext)s" "https://www.youtube.com/watch?v=$id" && ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 samples/"$slug".* | grep -q .; then
               echo "- $slug: verified video stream" >> "$GITHUB_STEP_SUMMARY"
