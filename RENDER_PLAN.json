@@ -183,6 +183,12 @@
       "url": "https://archive.org/download/frieren-ep6-red-dragon/highlight.mp4",
       "verified": true,
       "height": 720
+    },
+    "tanjiro-nezuko-daki": {
+      "kind": "scene",
+      "url": "https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4",
+      "height": 1080,
+      "verified": true
     }
   },
   "excluded_low_resolution": [
@@ -223,7 +229,8 @@
         "naruto720",
         "kakashi",
         "levi-round2-sub",
-        "demon-slayer"
+        "demon-slayer",
+        "tanjiro-nezuko-daki"
       ],
       "music_pool": [
         "vivid-vice",
