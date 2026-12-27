@@ -25,6 +25,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
           case "$URL" in
             https://www.dailymotion.com/video/*)
               python3 -m pip install --user yt-dlp
