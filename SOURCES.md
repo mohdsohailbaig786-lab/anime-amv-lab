@@ -65,7 +65,7 @@ Dailymotion run 52133796596: three Gear 5 uploads exposed no 720p+ format. Frier
 
 ## Substitutions allowed — latest verification
 
-- Gear 5 transformation slot: use the separate 1920×1080 Luffy knocked out by Kaido scene above as the approved substitute. It is not the transformation. Levi round 2 remains an unassigned alternate.
+- Gear 5 transformation slot: use the separate 1920×1080 Luffy knocked out by Kaido scene above as the approved substitute. It is not the transformation. Levi round 2 was later assigned by the Hunter A merge below.
 - Dailymotion run 52137454904: no files promoted; both short Gohan candidates and one Gear 5 upload had no listed 720p+ format; other jobs also exited unsuccessfully. Frieren clone still has no verified media source.
 
 ### Archive substitute batch 52137685328: 5/8 technical passes
@@ -90,6 +90,12 @@ Dailymotion run 52133796596: three Gear 5 uploads exposed no 720p+ format. Frier
 - Additional music: Hunter x Hunter (1999) opening, https://archive.org/download/hunter-x-hunter-series-1999-anime-opening/Hunter%20x%20Hunter%20Series%20(1999)%20anime%20opening.mp3; Death Note opening 2, https://archive.org/download/tvtunes_20245/Death%20Note%20-%20Opening%202%20-%20Full.mp3. All three passed audio probe in 52138975328.
 - Sources from the helper branches are not included until their lead files appear on main and verification is checked.
 
-Current total: 8/24 scene slots (6 original matches and 2 named substitutes), 16/16 audio-probed songs, 4/4 content-reviewed and Actions-probed memes. The 720p gate applies to scene sources. The Store Anime Meme and Polish potato-chip source are below that cutoff and are not eligible as anime scene footage.
 
 Render preflight 52139252708 passed Python syntax checking, but RENDER_PLAN.json is still missing. To build it, use an assets object keyed by stable IDs (kind, url, verified) and ten ordered chapters with shots (source, start in seconds, frames at 30 fps, optional rate/impact) and music (source, start, at, length in seconds). No final render was dispatched.
+
+## Hunter scene merge
+
+- Hunter A (SCENE_LEADS.md): AOT-ALT-02, Levi vs Zeke round 2, assigned as a distinct substitute for an open Attack on Titan slot. Verified 1920×1080 with audio by run 52133576621. Direct file: https://archive.org/download/attack-on-titan-levi-vs-zeke-the-beast-titan/Attack%20On%20Titan%20Levi%20Vs%20Zeke%20(The%20Beast%20Titan)%20Round%202.ia.mp4
+- Hunter B (SCENE_LEADS_B.md): not on main at the time of this merge.
+
+Current total: 9/24 filled scene slots (6 original matches, 3 labeled substitutes), 16/16 audio-probed songs, and 4/4 reviewed and ingested meme candidates. The new strict render policy excludes the three below-720p memes; the render plan has 1/4 eligible memes. Remaining render inputs: 15 unique scenes and 3 eligible memes, plus the shot and beat cues.
