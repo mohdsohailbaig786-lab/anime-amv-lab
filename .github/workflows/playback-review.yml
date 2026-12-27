@@ -1,0 +1,37 @@
+name: Daki and Violet playback review
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [daki, violet]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Seek and encode playback excerpts
+        env:
+          SOURCE: ${{ matrix.source }}
+        run: |
+          set -euo pipefail
+          mkdir previews
+          if [ "$SOURCE" = daki ]; then
+            url='https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4'
+            starts='1105 1120 1135'
+          else
+            url='https://archive.org/download/violet-evergarden-learning-to-feel/Violet%20Evergarden_%20Learning%20to%20Feel.ia.mp4'
+            starts='25 45 80'
+          fi
+          curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 25 --max-time 900 --max-filesize 1300000000 --retry 1 -o source.mp4 "$url"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height -of json source.mp4 | tee previews/source.json
+          for start in $starts; do
+            ffmpeg -v error -ss "$start" -i source.mp4 -t 15 -vf 'scale=640:-2' -c:v libx264 -preset fast -crf 23 -c:a aac -movflags +faststart "previews/$SOURCE-$start.mp4"
+            ffprobe -v error -show_entries format=duration -of csv=p=0 "previews/$SOURCE-$start.mp4"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playback-${{ matrix.source }}
+          path: previews/
+          if-no-files-found: error
