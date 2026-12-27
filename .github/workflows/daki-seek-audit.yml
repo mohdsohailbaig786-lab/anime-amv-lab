@@ -1,0 +1,27 @@
+name: Daki source seek audit
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  seek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - name: Probe and seek Daki source
+        run: |
+          set -euo pipefail
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          url='https://archive.org/download/tanjiro-vs-daki/tanjiro%20vs%20daki.mp4'
+          curl -fsSL --proto '=https' --proto-redir '=https' --connect-timeout 25 --max-time 900 --max-filesize 1300000000 --retry 1 -o daki.mp4 "$url"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_type,width,height -of json daki.mp4 | tee daki-probe.json
+          mkdir -p sheets
+          for t in 0 180 360 540 720 900 1080 1120 1160 1200; do
+            ffmpeg -v error -ss "$t" -i daki.mp4 -an -vf "fps=1/5,scale=240:-2,tile=6x4" -frames:v 1 "sheets/daki-$t.jpg"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: daki-seek-review
+          path: |
+            daki-probe.json
+            sheets/*.jpg
+          if-no-files-found: error
