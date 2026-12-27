@@ -81,4 +81,15 @@ Dailymotion run 52133796596: three Gear 5 uploads exposed no 720p+ format. Frier
 
 - Store Anime Meme: https://archive.org/download/store-anime-meme/Store%20anime%20meme.ia.mp4 — browser download and content review passed, usable approximately 00:46–00:51; Actions probe pending.
 
-Current total: 7/24 filled scene slots (6 exact, 1 Gear 5 substitute); 13/16 audio-probed song slots excluding the unconfirmed This Fire recording; 3/4 memes verified both by content and Actions. No full render started.
+
+## Final music/meme promotion and render preflight
+
+- Gohan vs Cell slot substitute: Dragon Ball Z: Fusion Reborn opening (https://archive.org/download/dbz-movie-12-op/dbz%20movie%2012%20op.ia.mp4), verified 1920×1040. It is the movie opening, not Gohan vs Cell.
+- Store Anime Meme: https://archive.org/download/store-anime-meme/Store%20anime%20meme.ia.mp4 — Actions video/audio passed (52138975328); use 00:46–00:51. Source is 854×470, verified for the meme category only, not a 720p anime scene.
+- This Fire replacement: YOASOBI — Idol, https://archive.org/download/spoti-downloader.com-yoasobi/SpotiDownloader.com%20-%20%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%20-%20YOASOBI.mp3.
+- Additional music: Hunter x Hunter (1999) opening, https://archive.org/download/hunter-x-hunter-series-1999-anime-opening/Hunter%20x%20Hunter%20Series%20(1999)%20anime%20opening.mp3; Death Note opening 2, https://archive.org/download/tvtunes_20245/Death%20Note%20-%20Opening%202%20-%20Full.mp3. All three passed audio probe in 52138975328.
+- Sources from the helper branches are not included until their lead files appear on main and verification is checked.
+
+Current total: 8/24 scene slots (6 original matches and 2 named substitutes), 16/16 audio-probed songs, 4/4 content-reviewed and Actions-probed memes. The 720p gate applies to scene sources. The Store Anime Meme and Polish potato-chip source are below that cutoff and are not eligible as anime scene footage.
+
+Render preflight 52139252708 passed Python syntax checking, but RENDER_PLAN.json is still missing. To build it, use an assets object keyed by stable IDs (kind, url, verified) and ten ordered chapters with shots (source, start in seconds, frames at 30 fps, optional rate/impact) and music (source, start, at, length in seconds). No final render was dispatched.
