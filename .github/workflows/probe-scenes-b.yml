@@ -16,16 +16,17 @@ jobs:
       - name: Install media tools
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg pipx
-          pipx install yt-dlp
+          sudo apt-get install -y ffmpeg python3-venv jq
+          python3 -m venv "$RUNNER_TEMP/scene-b"
+          "$RUNNER_TEMP/scene-b/bin/python" -m pip install yt-dlp
       - name: List formats, download HD only and probe
         env:
           CANDIDATE: ${{ matrix.candidate }}
         run: |
           set -euo pipefail
           url="https://www.dailymotion.com/video/$CANDIDATE"
-          "$HOME/.local/bin/yt-dlp" --no-playlist -F "$url"
-          "$HOME/.local/bin/yt-dlp" --no-playlist -f 'bv[height>=720]+ba/b[height>=720]' --merge-output-format mkv -o 'clip.%(ext)s' "$url"
+          "$RUNNER_TEMP/scene-b/bin/python" -m yt_dlp --no-playlist -F "$url"
+          "$RUNNER_TEMP/scene-b/bin/python" -m yt_dlp --no-playlist -f 'bv[height>=720]+ba/b[height>=720]' --merge-output-format mkv -o 'clip.%(ext)s' "$url"
           ffprobe -v error -show_entries stream=codec_type,width,height -of json clip.* > probe.json
           cat probe.json
           jq -e 'any(.streams[]; .codec_type == "video" and .height >= 720)' probe.json
