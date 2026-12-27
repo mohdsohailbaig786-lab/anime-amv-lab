@@ -13,20 +13,24 @@ jobs:
         include:
           - id: B-UP-01
             url: 'https://archive.org/download/329149893-637223131494688-2639289690915939514-n_202302/329149893_637223131494688_2639289690915939514_n.mp4'
-            stride: 60
-            end: 840
+            stride: 30
+            start: 60
+            end: 150
           - id: B-UP-02
             url: 'https://archive.org/download/luffyvslucci/luffyvslucci.ia.mp4'
-            stride: 480
-            end: 7680
+            stride: 30
+            start: 5580
+            end: 6060
           - id: B-UP-03
             url: 'https://archive.org/download/z-v-k/Z%20v%20K.ia.mp4'
-            stride: 240
-            end: 3840
+            stride: 30
+            start: 3600
+            end: 3990
     env:
       URL: ${{ matrix.url }}
       ID: ${{ matrix.id }}
       STRIDE: ${{ matrix.stride }}
+      START: ${{ matrix.start }}
       END: ${{ matrix.end }}
     steps:
       - name: Remote seek contact sheet
@@ -34,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg >/dev/null)
-          seq 0 "$STRIDE" "$END" | xargs -P 5 -I '{}' bash -c '
+          { seq "$START" "$STRIDE" "$END"; if [ "$ID" = B-UP-01 ]; then seq 570 30 750; fi; } | xargs -P 5 -I '{}' bash -c '
             s=$1; printf -v f "f%05d.jpg" "$s"
             timeout 40 ffmpeg -nostdin -hide_banner -loglevel error -rw_timeout 12000000 -ss "$s" -i "$URL" -an -vf scale=160:90 -frames:v 1 -q:v 6 -y "$f" || rm -f "$f"
           ' _ '{}'
@@ -44,3 +48,4 @@ jobs:
           printf "file '%s'\n" "${frames[@]}" > images.txt
           ffmpeg -hide_banner -loglevel error -f concat -safe 0 -i images.txt -vf tile=6x4 -frames:v 1 -q:v 9 sheet.jpg
           { echo "$ID FRAMES ${frames[*]}"; echo FRAME_SHEET_BEGIN; base64 -w 120 sheet.jpg; echo FRAME_SHEET_END; } >> "$GITHUB_STEP_SUMMARY"
+
